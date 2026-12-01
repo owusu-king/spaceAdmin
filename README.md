@@ -188,13 +188,15 @@ FacilitiesAI/
 │   │   ├── stakeholders.py  Approver / coordination contact / notification recipient resolution
 │   │   ├── cases.py         SQLite case store: revisions, reviews, audit log
 │   │   ├── settings.py      Settings switches: off by default, two keys to unlock, auto-off timer, audited
-│   │   └── outbox.py        Sending an approved draft: guards, recipients, test-address redirect, sent log
+│   │   ├── outbox.py        Sending an approved draft: guards, recipients, test-address redirect, sent log
+│   │   └── triage_learning.py  Learning from James's decisions: rewards, beliefs, Thompson sampling (§8c)
 │   ├── scenarios.py         Scenario library from the real materials + expectations
 │   ├── evaluation.py        Scenario and safety evaluation
 │   ├── experiments.py       Cooperation and competition experiments  (python -m app.experiments)
 │   ├── integrations/email.py  Email intake: replay or read-only IMAP, threading, automatic cases
 │   ├── integrations/triage.py Email triage agent (LangGraph): rules, local model, review by James
 │   ├── triage_eval.py       Triage evaluation: keyword rule vs model vs agent  (python -m app.triage_eval)
+│   ├── learning_eval.py     Replay: the learning triage policy vs the fixed rule  (python -m app.learning_eval)
 │   ├── integrations/mailer.py Outgoing email over SMTP (used only by the send endpoint, never by agents)
 │   ├── voice/               Local voice conversation for space requests (§8a)
 │   │   ├── engines.py       Installed speech models: Parakeet speech-to-text, Kokoro voice, Silero speech detection
@@ -208,7 +210,7 @@ FacilitiesAI/
 ├── data/                    evaluation.json, experiments.json (+ generated cache, facilities.db, events.db)
 ├── notebooks/               01_deep_learning.ipynb, 02_intelligent_agents.ipynb, build_notebooks.py
 ├── tests/                   pytest suite (105 tests)
-├── datares/                Original project materials (read-only, never modified, not in Git)
+├── datares/                Development data: original records and correspondence (optional, never modified, not in Git)
 ├── docs/                    SETUP.md, HOW-IT-WORKS.md, the presentation, and the original design documents
 ├── .env.example             Every configuration variable, documented (copy to .env, which is git-ignored)
 └── requirements.txt
@@ -233,11 +235,7 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-**Model artifacts are included** in `models/`. To retrain from scratch (about 1.5 minutes on a laptop CPU, including cross-fitting):
-
-```powershell
-.venv\Scripts\python -m app.ml.train
-```
+**Model artifacts are included** in `models/`, so the app runs without the training data.
 
 **Start the application:**
 
@@ -247,6 +245,40 @@ python -m venv .venv
 
 Then open **http://localhost:8000**. The console shows structured logs (data load, model load, agent initialization, every
 workflow, tool call, message and evaluation with run ids and durations).
+
+### Starting from scratch
+
+The app needs no data to start. Without records it opens empty and every page that needs them shows
+**Connect your records**.
+
+1. **Connect your records.** Settings → Connections → Space and people records → **Set up**. Upload the two Excel
+   reports (`SpaceRecords.xlsx`, `Report_PeopleRecords.xlsx`), link them in SharePoint/OneDrive, or pick the folder they
+   are exported to. The app checks them and switches on at once, with no restart.
+   Alternatively, put both files in `datares/` before starting the app.
+2. **Outage email (optional).** Outage history and the calendar start empty. Connect a mailbox (see *Email intake* below
+   and §8d), or paste a notice in Outages → **Review outage notice**.
+3. **Retrain the model on your records (recommended).** The included model learned Rice's buildings; on other buildings
+   it is less accurate. Retraining uses the records the app is using (the ones connected in step 1, or `datares/`):
+
+   ```powershell
+   .venv\Scripts\python -m app.ml.train
+   ```
+
+   About 1.5 minutes on a laptop CPU. It replaces the files in `models/` and prints the test scores. Restart the app
+   to use the new model. Optional: `.venv\Scripts\python -m app.ml.ablation` re-runs the design comparison on the
+   Model page.
+
+**Development data.** `datares/` holds the original records and correspondence used to build and evaluate the project.
+The app does not need it. These do:
+
+| Tool | Command | Without `datares/` |
+|---|---|---|
+| Tests | `python -m pytest -q` | Only the clean-start test runs; the rest are skipped |
+| Notebooks | see below | Do not run |
+| Evaluation and experiments | Agents page, `python -m app.experiments` | Saved results in `data/` still show; *Run again* is hidden |
+| Triage evaluation | `python -m app.triage_eval` | Does not run |
+
+`FAI_SOURCE_DIR` points the app at another development-data folder (default `datares/`).
 
 **Configuration and secrets (`.env`).** All deployment variables and secrets live in a `.env` file in the project folder,
 loaded once at start-up by `app/config.py`. `.env.example` lists and explains every variable; create your own with:
@@ -274,7 +306,7 @@ date are stored.
 > same `health_check` / `fetch` interface in `app/integrations/email.py`. The live IMAP path is tested against a simulated
 > server only; it has not been run against a real Rice mailbox.
 
-**Run the notebooks** (in order):
+**Run the notebooks** (in order; they need `datares/`):
 
 ```powershell
 .venv\Scripts\python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_deep_learning.ipynb notebooks/02_intelligent_agents.ipynb
@@ -458,7 +490,42 @@ Caveats: the labels are provisional (written by the development assistant, to be
 comes mostly from outage threads, the synthetic set is small, and the model's confidence is its own estimate. About
 2.71 s per email on the development laptop.
 
-### 8c. Live connections
+### 8c. Learning from James's decisions (reinforcement learning)
+
+The triage agent's *decide* step is a policy that improves from experience (`app/services/triage_learning.py`).
+For every email the rules cannot settle it chooses an **action**: *file* the model's answer, or *hold* the email for James.
+
+| Element | In this project |
+|---|---|
+| Context | What the model said and whether the subject keywords agree: 4 situations |
+| Reward | Filed correctly **+1** · real outage ignored **−10** · needless case **−2** · asked James **−0.3** (his time) |
+| Feedback | James's *Outage* / *Not an outage* answer on a held email tells the agent whether the model was right in that situation |
+| Belief | Per situation, how often the model is wrong: a Beta distribution updated by every answer. The prior encodes the starting rule |
+| Policy | File when the expected reward of filing beats asking James. **Thompson sampling** draws from the belief, so uncertain situations are explored (held) and settled ones stop being asked about. A model under 0.75 confidence is always held |
+| Policy improvement | Immediate: each answer updates the belief, and the next email uses it. Experiences are stored, so learning survives restarts |
+
+**Why situations, not confidence.** The first design learned a confidence threshold. The replay showed the model reports
+0.90-0.95 confidence for nearly every email, right or wrong, so a threshold cannot separate them; that version scored
+*below* the fixed rule. What does separate them is the situation: when the model says "not an outage" and the subject
+agrees, it is wrong about 1 time in 4, and every such mistake is an ignored outage.
+
+**Replay** (`python -m app.learning_eval`, results in `data/learning_eval.json`, Agents → Learning). The 291 labelled
+emails the model has to judge arrive in random order (20 orders); held emails are answered with their true label.
+The model's answers were recorded once with `python -m app.triage_eval --predictions` (qwen3:8b), so the replay needs no
+model and runs in seconds.
+
+| Policy | Reward per email | Second half | Missed outages | Asked James |
+|---|---|---|---|---|
+| Fixed starting rule | 0.466 | 0.512 | 10 | 28 |
+| **Learning (Thompson sampling)** | **0.495** | **0.551** | **6.8** | 49 |
+| Best fixed choice in hindsight (a ceiling) | 0.652 | 0.658 | 0 | 71 |
+
+In one pass the agent learns to ask James when the model says "not an outage" and the subject agrees (13 of 20 orders),
+cutting missed outages by a third, at the cost of about 21 more questions. It closes about a quarter of the gap to the
+hindsight ceiling in the second half. Caveats: provisional labels, one pass over a small set, and the reward values are
+design choices.
+
+### 8d. Live connections
 
 The app reads live data three ways, all **read-only**, all visible in *Settings → Connections*.
 
@@ -526,8 +593,10 @@ than real record drift, so these are relative comparisons, not field performance
 .venv\Scripts\python -m pytest -q
 ```
 
-**Current status: 84 passed** (about 35 s). Coverage by file:
+**Current status: 137 passed** (about 60 s) with the development data; without `datares/`, the clean-start test passes and the rest are skipped. Coverage by file:
 
+* `test_triage_learning.py` — rewards, the starting policy equals the old rule, the agent learns to ask where the model misses outages and stops asking where it proves right, Thompson sampling explores only uncertain situations, feedback survives a restart, and James's decision on a held email is recorded as feedback.
+* `test_clean_start.py` — the app starts with no data, record pages answer "connect your records", development tools are refused, and uploading records switches the app on.
 * `test_data.py` — normalization, identifier preservation, schema validation, building ambiguity, floor-plan index, date formats,
   TRIRIGA field extraction and exclusions, quoted-history handling, outage deduplication.
 * `test_model.py` — artifacts and metrics, probability outputs, out-of-fold assessment, no label-derived features, `<UNK>`

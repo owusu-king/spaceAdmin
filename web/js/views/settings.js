@@ -80,9 +80,10 @@ async function connectionsSection(main) {
         : ms.status === "not_configured" ? "" : ms.status === "signing_in" ? "" : `<button class="btn sm primary" id="ms-on">Connect</button>`}</div></div>
     <div class="set-row"><div class="set-main"><div class="set-title"><b>Outage email</b>${em.status === "ok" ? `<span class="set-tag on">Live</span>` : `<span class="set-tag">${esc(em.status)}</span>`}</div>
       <div class="set-desc">${emDesc}</div></div></div>
-    <div class="set-row"><div class="set-main"><div class="set-title"><b>Space and people records</b>${rec.last_error ? `<span class="set-tag" title="${esc(rec.last_error)}">Check failed</span>` : ""}</div>
-      <div class="set-desc">${recDesc}</div>${recChange}</div>
-      <div class="set-ctl"><button class="btn sm" id="rec-setup">Set up</button><button class="btn sm" id="rec-now">Check now</button></div></div>`;
+    <div class="set-row"><div class="set-main"><div class="set-title"><b>Space and people records</b>${!rec.connected ? `<span class="set-tag">Not connected</span>`
+        : rec.last_error ? `<span class="set-tag" title="${esc(rec.last_error)}">Check failed</span>` : ""}</div>
+      <div class="set-desc">${rec.connected ? recDesc : "Upload or link the two reports to start."}</div>${rec.connected ? recChange : ""}</div>
+      <div class="set-ctl"><button class="btn sm ${rec.connected ? "" : "primary"}" id="rec-setup">Set up</button>${rec.connected ? `<button class="btn sm" id="rec-now">Check now</button>` : ""}</div></div>`;
   const on = box.querySelector("#ms-on"), off = box.querySelector("#ms-off");
   if (on) on.onclick = async () => {
     on.disabled = true;
@@ -90,7 +91,7 @@ async function connectionsSection(main) {
   };
   if (off) off.onclick = async () => { await api("/connections/microsoft/disconnect", { method: "POST" }); toast("Disconnected"); connectionsSection(main); };
   box.querySelector("#rec-setup").onclick = () => recordsDialog(main);
-  box.querySelector("#rec-now").onclick = async e => {
+  if (box.querySelector("#rec-now")) box.querySelector("#rec-now").onclick = async e => {
     const b = e.currentTarget; b.disabled = true; b.textContent = "Checking…";
     try {
       const r = await api("/records/refresh", { method: "POST" });

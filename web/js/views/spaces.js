@@ -1,4 +1,4 @@
-import { api, chip, empty, errorBanner, esc, fmtNum, icon, modal, notOnRecord, noteCases, openPanel, pct, roomKey, skeleton, toast, val } from "../lib.js";
+import { api, chip, empty, errorBanner, esc, fmtNum, icon, loadError, modal, noRecords, notOnRecord, noteCases, openPanel, pct, roomKey, skeleton, toast, val } from "../lib.js";
 import { setCrumbs } from "../app.js";
 import { Conversation, conversationAvailable } from "../voice.js";
 
@@ -24,7 +24,10 @@ export async function render(main) {
   try {
     const b = await api("/buildings");
     state.others = b.other_buildings; state.crosswalk = b.crosswalk;
-  } catch (e) { main.querySelector("#filters").innerHTML = errorBanner(e); }
+  } catch (e) {
+    if (noRecords(e)) { main.querySelector("#req").remove(); main.querySelector("#table").innerHTML = loadError(e); return; }
+    main.querySelector("#filters").innerHTML = errorBanner(e);
+  }
   load(main, true);
 }
 

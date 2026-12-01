@@ -1,4 +1,4 @@
-import { api, chip, errorBanner, esc, fmtDate, fmtNum, icon, skeleton } from "../lib.js";
+import { api, chip, esc, fmtDate, fmtNum, icon, loadError, noRecords, skeleton } from "../lib.js";
 import { setCrumbs } from "../app.js";
 import { newSpaceRequest } from "./spaces.js";
 
@@ -16,7 +16,11 @@ export async function render(main) {
     <div id="body">${skeleton(8)}</div>`;
   main.querySelector("#new-space").onclick = () => newSpaceRequest();
   let d;
-  try { d = await api("/overview"); } catch (e) { main.querySelector("#body").innerHTML = errorBanner(e); return; }
+  try { d = await api("/overview"); } catch (e) {
+    main.querySelector("#body").innerHTML = loadError(e);
+    if (noRecords(e)) main.querySelector("#new-space").remove();
+    return;
+  }
   const k = d.kpis, review = d.attention;
   const horizon = d.horizon.slice().sort((a, b) => a.start.localeCompare(b.start));
   const onRecord = horizon.filter(x => x.kind !== "predicted").length;

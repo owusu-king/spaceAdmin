@@ -138,7 +138,12 @@ def build_records_source(graph_auth=None, settings=None):
 
 # ------------------------------------------------------------------------------ compare
 def compare(old, new) -> dict:
-    """What changed between two datasets: rooms (by space id) and people (by NetID)."""
+    """What changed between two datasets: rooms (by space id) and people (by NetID). old=None: first records."""
+    if old is None:
+        return {"spaces": {"added": len(new.spaces), "removed": 0, "changed": 0,
+                           "examples": {"added": [], "removed": [], "changed": []}},
+                "people": {"added": len(new.people), "removed": 0, "moved": 0, "examples": {"moved": []}},
+                "unchanged": False}
     o, n = old.spaces.set_index("space_id"), new.spaces.set_index("space_id")
     added, removed = sorted(set(n.index) - set(o.index)), sorted(set(o.index) - set(n.index))
     common = n.index.intersection(o.index)
@@ -176,8 +181,10 @@ class RecordsPipeline:
 
     def status(self) -> dict:
         ds = self.current()
-        return {"source": self.source.describe(), "active": [str(p) for p in active_files()],
-                "records": {"spaces": int(len(ds.spaces)), "people": int(len(ds.people))},
+        return {"source": self.source.describe(), "active": [str(p) for p in active_files()] if ds is not None else [],
+                "connected": ds is not None,
+                "records": {"spaces": int(len(ds.spaces)) if ds is not None else 0,
+                            "people": int(len(ds.people)) if ds is not None else 0},
                 **{k: self.state.get(k) for k in ("last_check", "last_refresh", "versions", "last_diff", "last_error",
                                                   "without_model_history")}}
 

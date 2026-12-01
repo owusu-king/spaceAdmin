@@ -26,7 +26,7 @@ export async function render(main) {
     </div>`;
   main.querySelector(".page-head").insertAdjacentHTML("beforeend", `<div class="actions">
       <button class="btn ghost" data-row="design">Design</button>
-      <button class="btn ghost" data-row="flags">Records to verify</button>
+      ${d.flagged_total ? `<button class="btn ghost" data-row="flags">Records to verify</button>` : ""}
       <button class="btn" data-row="ablation">Ablation study</button></div>`);
   // line charts are drawn at their real pixel width so text keeps its size at any layout width
   const lines = () => {

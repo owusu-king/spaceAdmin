@@ -140,8 +140,18 @@ class Agent:
         return result
 
     def describe(self) -> dict:
-        return {"name": self.name, "objectives": self.objectives, "tools": self.tools,
-                "permissions": sorted(self.permissions), "data_scopes": self.data_scopes,
+        return self.profile()
+
+    @classmethod
+    def profile(cls) -> dict:
+        """The agent's profile without loading any data (the Agents page works before records are connected)."""
+        tools = {}
+        for attr in dir(cls):
+            fn = getattr(cls, attr, None)
+            if callable(fn) and getattr(fn, "_is_tool", False):
+                tools[fn._tool_name] = (fn.__doc__ or "").strip().splitlines()[0]
+        return {"name": cls.name, "objectives": cls.objectives, "tools": dict(sorted(tools.items())),
+                "permissions": sorted(cls.permissions), "data_scopes": cls.data_scopes,
                 "locked_actions": LOCKED_ACTIONS}
 
 

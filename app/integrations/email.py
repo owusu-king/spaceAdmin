@@ -203,8 +203,9 @@ HEADER_LINES = 4          # InboundEmail.as_notice_text() puts From/Subject/Date
 class EmailIntake:
     """Fetch -> triage agent (rules, local model, James) -> open/update an outage case, ignore, or hold for review."""
 
-    def __init__(self, source: EmailSource, coord, store, classifier_factory=None) -> None:
-        self.source, self.coord, self.store = source, coord, store
+    def __init__(self, source: EmailSource, coord, store, classifier_factory=None, policy=None) -> None:
+        """policy: a TriagePolicy that learns from James's decisions (the app passes one); None = the fixed rule."""
+        self.source, self.coord, self.store, self.policy = source, coord, store, policy
         self._lock = threading.Lock()
         self.last_poll: str | None = None
         store.db.executescript("""
@@ -212,11 +213,11 @@ class EmailIntake:
                 subject TEXT, relevant INTEGER, reason TEXT, thread_key TEXT, body TEXT, case_id TEXT, action TEXT);
         """)
         cols = {r[1] for r in store.db.execute("PRAGMA table_info(inbox)").fetchall()}
-        for col, kind in (("decided_by", "TEXT"), ("confidence", "REAL")):
+        for col, kind in (("decided_by", "TEXT"), ("confidence", "REAL"), ("model_label", "TEXT"), ("keywords_label", "TEXT")):
             if col not in cols:                                   # older databases: add the triage columns
                 store.db.execute(f"ALTER TABLE inbox ADD COLUMN {col} {kind}")
         store.db.commit()
-        self.graph = build_graph(classifier_factory or (lambda: None), actions=self)
+        self.graph = build_graph(classifier_factory or (lambda: None), actions=self, policy=policy)
 
     def _seen(self, mid: str) -> bool:
         return self.store.db.execute("SELECT 1 FROM inbox WHERE message_id=?", (mid,)).fetchone() is not None
@@ -226,10 +227,11 @@ class EmailIntake:
         with self.store._lock:
             self.store.db.execute(
                 "INSERT OR REPLACE INTO inbox (message_id, received, sent, sender, subject, relevant, reason, thread_key, body, "
-                "case_id, action, decided_by, confidence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                "case_id, action, decided_by, confidence, model_label, keywords_label) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                     m.message_id, datetime.now().isoformat(timespec="seconds"), m.date.isoformat() if m.date else None,
                     m.sender, m.subject, int(relevant), verdict.get("reason", ""), key,
-                    m.as_notice_text() if keep_body else None, case_id, action, verdict.get("by"), verdict.get("confidence")))
+                    m.as_notice_text() if keep_body else None, case_id, action, verdict.get("by"), verdict.get("confidence"),
+                    verdict.get("model_label"), verdict.get("keywords")))
             self.store.db.commit()
 
     def _open_case_for(self, key: str) -> str | None:
@@ -277,6 +279,10 @@ class EmailIntake:
                              datetime.fromisoformat(row["sent"]) if row["sent"] else None,
                              "\n".join(text.split("\n")[HEADER_LINES:]))
             out = self.graph.invoke({"email": m, "human": label, "known_case": self._open_case_for(thread_key(m))})["outcome"]
+            if self.policy is not None and row["model_label"] and row["confidence"] is not None:
+                # reinforcement: James's label is the feedback on what the model said for this email
+                out["learning"] = self.policy.feedback(row["model_label"], row["confidence"], row["keywords_label"],
+                                                       label, message_id)
         self.store.audit(actor, "email_triaged", out.get("case_id"), f"{m.subject} · {label.replace('_', ' ')}")
         return out
 

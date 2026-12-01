@@ -256,7 +256,7 @@ def test_only_installed_tool_models_can_be_chosen(client, monkeypatch):
 
 def test_socket_refuses_when_switched_off(client):
     with client.websocket_connect("/api/v1/voice/ws") as ws:
-        assert "switched off" in ws.receive_json()["message"]
+        assert "Voice is off" in ws.receive_json()["message"]
 
 
 @pytest.mark.skipif(not HAVE_SPEECH, reason="speech models not installed")

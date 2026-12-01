@@ -9,7 +9,7 @@ export async function api(path, opts = {}) {
   if (!res.ok) {
     const d = data.detail;
     const msg = Array.isArray(d) ? d.map(e => `${(e.loc || []).slice(-1)[0]}: ${e.msg}`).join("; ") : (d || res.statusText);
-    throw Object.assign(new Error(msg), { status: res.status });
+    throw Object.assign(new Error(msg), { status: res.status, code: res.headers.get("X-Error-Code") });
   }
   return data;
 }
@@ -95,6 +95,14 @@ export const skeleton = (rows = 4) => `<div class="stack">${Array.from({ length:
 export const empty = (text, action = "") => `<div class="empty">
   <svg viewBox="0 0 56 40"><rect x="2" y="2" width="52" height="36"/><path d="M2 20h20v18M22 2v10h32M38 20v18"/></svg>
   <div>${esc(text)}</div>${action ? `<div style="margin-top:12px">${action}</div>` : ""}</div>`;
+/** Before any space and people records are connected, record-dependent calls fail with code "no_records". */
+export const noRecords = e => !!e && e.code === "no_records";
+export const connectRecords = () => `<div class="panel">${empty("Connect your records to start.",
+  `<a class="btn primary" href="#/settings">Open Settings</a>`)}</div>`;
+/** What a page shows when its data cannot load: the connect prompt, or the error. */
+export const loadError = e => noRecords(e) ? connectRecords() : errorBanner(e);
+/** { records, dev_data }: are records connected, is the development data (datares/) present. */
+export const appStatus = () => api("/status").catch(() => ({ records: true, dev_data: false }));
 export const errorBanner = (err, retry = "") => `<div class="banner error">${icon("attention")}<div><b>Could not load.</b> ${esc(err.message || err)}
   <div class="mono muted" style="margin-top:4px">ref ${Date.now().toString(36)}</div></div>${retry}</div>`;
 

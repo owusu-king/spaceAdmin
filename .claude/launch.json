@@ -4,14 +4,32 @@
     {
       "name": "facilities-ai",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "app.api:app", "--port", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "app.api:app",
+        "--port",
+        "8000"
+      ],
       "port": 8000
     },
     {
       "name": "facilities-ai-test",
       "runtimeExecutable": "cmd.exe",
-      "runtimeArgs": ["/c", "set FAI_DB_PATH=data\\test-facilities.db&& .venv\\Scripts\\python.exe -m uvicorn app.api:app --port 8010"],
+      "runtimeArgs": [
+        "/c",
+        "set FAI_DB_PATH=data\\test-facilities.db&& .venv\\Scripts\\python.exe -m uvicorn app.api:app --port 8010"
+      ],
       "port": 8010
+    },
+    {
+      "name": "facilities-ai-clean",
+      "runtimeExecutable": "cmd.exe",
+      "runtimeArgs": [
+        "/c",
+        "set FAI_SOURCE_DIR=data/no-data&& set FAI_DB_PATH=data\\clean-facilities.db&& .venv\\Scripts\\python.exe -m uvicorn app.api:app --port 8020"
+      ],
+      "port": 8020
     }
   ]
 }

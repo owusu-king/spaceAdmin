@@ -26,22 +26,26 @@ from pydantic import BaseModel, Field, ValidationError
 
 from app.agents.base import LOCKED_ACTIONS
 from app.agents.coordinator import Coordinator, build_system
+from app.agents.outage_agent import OutageAgent
+from app.agents.space_agent import SpaceAdministratorAgent
 from app.agents.schemas import OutageRequest, SpaceRequest
-from app.config import BUILDINGS, DATA_DIR, EVENTS_DB_PATH, MODEL_DIR, NATURAL_SCIENCES_DEPARTMENTS, WEB_DIR
+from app.config import BUILDINGS, DATA_DIR, EVENTS_DB_PATH, MODEL_DIR, NATURAL_SCIENCES_DEPARTMENTS, SOURCE_DIR, WEB_DIR
 from app.data.buildings import floor_plan_files
-from app.data.notices import rtf_file_text
+from app.data.loader import RecordsMissing
+from app.data.notices import load_corpus, rtf_file_text
 from app.integrations.email import EmailIntake, build_source
 from app.integrations.mailer import SmtpMailer
 from app.data.records import RecordsPipeline, UploadSource, build_records_source, records_config
 from app.integrations.msgraph import GraphAuth, GraphError
 from app.integrations.triage import ModelClassifier
 from app.logging_setup import get_logger, run_context
-from app.scenarios import message_text, outage_sources, resolve_payload, scenarios
+from app.scenarios import dev_data_available, message_text, outage_sources, resolve_payload, scenarios
 from app.services.cases import CaseStore, dumps
 from app.services.events import EventStore
 from app.services.outbox import Outbox, SendRefused
 from app.services.scheduling import forecast_backtest, recurring_maintenance_forecast
 from app.services.settings import AUTO_OFF_MINUTES, SettingsStore, unlock_allowed
+from app.services.triage_learning import TriagePolicy
 from app.voice.llm import OllamaChat
 from app.voice.service import CHOICES, VoiceService
 
@@ -51,8 +55,25 @@ log = get_logger("api")
 STATE: dict = {}
 
 
+NO_RECORDS = "Connect your records in Settings."
+
+
 def coord() -> Coordinator:
-    return STATE["coord"]
+    """The running agents. Before any space and people records are connected there are none: record-dependent
+    endpoints answer 409 with X-Error-Code: no_records and the web client shows "Connect your records"."""
+    c = STATE.get("coord")
+    if c is None:
+        raise HTTPException(409, NO_RECORDS, headers={"X-Error-Code": "no_records"})
+    return c
+
+
+def has_records() -> bool:
+    return STATE.get("coord") is not None
+
+
+def needs_dev_data() -> None:
+    if not dev_data_available():
+        raise HTTPException(409, f"Needs the development data in {SOURCE_DIR.name}/.", headers={"X-Error-Code": "no_dev_data"})
 
 
 def store() -> CaseStore:
@@ -78,6 +99,8 @@ async def _poll_forever(interval: int) -> None:
     """Optional background email polling (FAI_EMAIL_POLL_SECONDS > 0)."""
     while True:
         await asyncio.sleep(interval)
+        if not has_records():
+            continue
         try:
             await run_in_threadpool(STATE["intake"].poll, 25)
         except Exception as exc:  # keep polling; the error is logged
@@ -120,19 +143,27 @@ def _startup() -> None:
     with run_context("boot"):
         log.info("application starting")
         STATE["events"] = EventStore(EVENTS_DB_PATH)
-        STATE["coord"] = build_system(events=STATE["events"])
+        try:
+            STATE["coord"] = build_system(events=STATE["events"])
+        except RecordsMissing as exc:          # a clean install: start empty, records are connected in Settings
+            STATE["coord"] = None
+            log.warning(f"no records yet; connect them in Settings ({exc})")
         STATE["store"] = CaseStore()
         STATE["plans"] = {(p["code"], p["floor"]): p for p in floor_plan_files()}
         STATE["graph"] = GraphAuth()
-        STATE["intake"] = EmailIntake(build_source(coord().corpus, STATE["graph"]), coord(), store(),
-                                      classifier_factory=triage_classifier)
+        corpus = STATE["coord"].corpus if has_records() else load_corpus()
+        STATE["policy"] = TriagePolicy(store())
+        STATE["intake"] = EmailIntake(build_source(corpus, STATE["graph"]), STATE["coord"], store(),
+                                      classifier_factory=triage_classifier, policy=STATE["policy"])
         STATE["mailer"] = SmtpMailer()
         attach_switches(store())
-        STATE["records"] = RecordsPipeline(build_records_source(STATE["graph"], STATE["settings"]), lambda: coord().ds, _use_dataset)
-        if STATE["settings"].is_on("voice_assistant"):
+        STATE["records"] = RecordsPipeline(build_records_source(STATE["graph"], STATE["settings"]),
+                                           lambda: STATE["coord"].ds if has_records() else None, _use_dataset)
+        if STATE["settings"].is_on("voice_assistant") and has_records():
             STATE["voice"].prewarm()
         log.info(f"email intake ready mode={STATE['intake'].source.mode}")
-        store().audit("system", "application_started", detail="data, model and agents loaded")
+        store().audit("system", "application_started",
+                      detail="data, model and agents loaded" if has_records() else "no records yet")
         log.info("application ready url=http://localhost:8000")
 
 
@@ -176,6 +207,13 @@ def _clean(v):
     if v is None or v is pd.NA or (isinstance(v, float) and np.isnan(v)):
         return None
     return v.item() if hasattr(v, "item") else v
+
+
+# --------------------------------------------------------------------------- status
+@app.get("/api/v1/status")
+def status():
+    """What the web client needs to know first: are records connected, is the development data here."""
+    return {"records": has_records(), "dev_data": dev_data_available()}
 
 
 # --------------------------------------------------------------------------- overview
@@ -321,9 +359,10 @@ def outages():
 
 @app.get("/api/v1/sources")
 def sources():
-    files = sorted(p.name for p in (Path(__file__).resolve().parent.parent / "datares").glob("*.rtf"))
+    files = sorted(p.name for p in SOURCE_DIR.glob("*.rtf"))
     return {"messages": outage_sources(coord().corpus)[:250], "threads": files,
-            "scenarios": [{"id": s.id, "title": s.title, "kind": s.kind, "description": s.description} for s in scenarios()]}
+            "scenarios": [{"id": s.id, "title": s.title, "kind": s.kind, "description": s.description}
+                          for s in scenarios()] if dev_data_available() else []}
 
 
 class CaseIn(BaseModel):
@@ -341,7 +380,7 @@ def _resolve_outage_input(inp: dict) -> dict:
         m = c.corpus.messages[i]
         return {"text": message_text(m), "source": f"{m.thread} · {m.subject}"[:200]}
     if "thread" in inp:
-        path = (Path(__file__).resolve().parent.parent / "datares" / Path(inp["thread"]).name)
+        path = SOURCE_DIR / Path(inp["thread"]).name
         if not path.exists() or path.suffix != ".rtf":
             raise HTTPException(404, "Unknown thread")
         return {"text": rtf_file_text(path), "source": path.name}
@@ -529,7 +568,7 @@ class SwitchIn(BaseModel):
 def set_switch(key: str, body: SwitchIn):
     try:
         STATE["settings"].set(key, body.on, REVIEWER_NAME, body.minutes)
-        if key == "voice_assistant" and body.on:
+        if key == "voice_assistant" and body.on and has_records():
             STATE["voice"].prewarm()
     except KeyError:
         raise HTTPException(404, f"Unknown setting '{key}'")
@@ -556,7 +595,7 @@ def voice_status():
 @app.post("/api/v1/voice/warm")
 def voice_warm():
     """Called when the app opens: if voice is on, load the models in the background (rate-limited)."""
-    on = STATE["settings"].is_on("voice_assistant")
+    on = STATE["settings"].is_on("voice_assistant") and has_records()
     if on:
         STATE["voice"].prewarm()
     return {"warming": on}
@@ -594,8 +633,9 @@ def _save_voice_case(state: dict) -> str:
 @app.websocket("/api/v1/voice/ws")
 async def voice_socket(ws: WebSocket):
     await ws.accept()
-    if not STATE["settings"].is_on("voice_assistant"):
-        await ws.send_json({"type": "error", "message": "The voice assistant is switched off. Turn it on in Settings."})
+    if not STATE["settings"].is_on("voice_assistant") or not has_records():
+        msg = "Voice is off. Turn it on in Settings." if has_records() else NO_RECORDS
+        await ws.send_json({"type": "error", "message": msg})
         await ws.close()
         return
     await ws.send_json({"type": "status", "state": "loading"})
@@ -704,6 +744,14 @@ def triage_email(body: TriageIn):
     return _json({**out, "status": STATE["intake"].status()})
 
 
+@app.get("/api/v1/learning")
+def learning():
+    """The triage policy learning from James's decisions: live state, plus the offline replay (app.learning_eval)."""
+    p = STATE.get("policy") or TriagePolicy(None)
+    f = DATA_DIR / "learning_eval.json"
+    return _json({"live": p.summary(), "replay": json.loads(f.read_text(encoding="utf-8")) if f.exists() else None})
+
+
 @app.get("/api/v1/inbox/evaluation")
 def triage_evaluation():
     """Results of python -m app.triage_eval (keyword rule vs local model vs triage agent), if it has been run."""
@@ -800,6 +848,7 @@ def records_refresh(force: bool = False):
 
 @app.post("/api/v1/inbox/poll")
 def poll_inbox(limit: int = Query(10, ge=1, le=100)):
+    coord()                                   # cases need the agents, and the agents need records
     with run_context():
         res = STATE["intake"].poll(limit)
     return _json({**res, "status": STATE["intake"].status()})
@@ -815,6 +864,9 @@ def locked_action(action: str):
 # --------------------------------------------------------------------------- analysis views
 @app.get("/api/v1/model")
 def model_info():
+    if not has_records():                     # the trained model's scores need no records; the flags do
+        metrics = json.loads((MODEL_DIR / "metrics.json").read_text(encoding="utf-8"))
+        return _json({"metrics": metrics, "flagged_examples": [], "flagged_total": 0, "agreement_rate": None})
     p = coord().predictor
     t = p.table
     flagged = t[t["verify_flag"]].sort_values("confidence", ascending=False).head(25)
@@ -832,13 +884,14 @@ def ablation():
 
 @app.get("/api/v1/agents")
 def agents():
-    c = coord()
-    return _json({"agents": [c.space.describe(), c.outage.describe()], "messages": c.messages[-60:]})
+    c = STATE.get("coord")
+    return _json({"agents": [SpaceAdministratorAgent.profile(), OutageAgent.profile()],
+                  "messages": c.messages[-60:] if c else []})
 
 
 @app.get("/api/v1/activity")
 def activity(limit: int = Query(150, le=500)):
-    return _json({"audit": store().audit_events(limit), "messages": coord().messages[-60:]})
+    return _json({"audit": store().audit_events(limit), "messages": coord().messages[-60:] if has_records() else []})
 
 
 @app.get("/api/v1/evaluation")
@@ -850,6 +903,7 @@ def evaluation_results():
 @app.post("/api/v1/evaluation/run")
 def run_evaluation():
     from app.evaluation import evaluate_agents
+    needs_dev_data()
     with run_context():
         res = evaluate_agents(coord())
     res["generated"] = datetime.now().isoformat(timespec="seconds")
@@ -867,6 +921,7 @@ def experiments():
 @app.post("/api/v1/experiments/run")
 def run_experiments():
     from app.experiments import run_all
+    needs_dev_data()
     with run_context():
         res = run_all(coord())
     store().audit("system", "experiments_run", detail=f"competition winner {res['competition']['winner']}")

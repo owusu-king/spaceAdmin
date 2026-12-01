@@ -14,9 +14,10 @@
 * model   the local language model (Ollama, the model chosen in Settings) reads sender, subject and the start of
           the body and returns outage or not, a confidence and a one-line reason (JSON schema output).
           Without Ollama the keyword rule is used instead, so intake never stops.
-* decide  auto-files only when the model is confident (>= 0.75) and does not contradict the keyword rule;
-          anything else is held for James. A wrong "not an outage" is the costly mistake, so disagreement
-          always goes to a person.
+* decide  files or holds. The starting rule: file only when the model is confident (>= 0.75) and does not
+          contradict the keyword rule; hold anything else for James. In the app this step is a policy that learns
+          from James's decisions on held emails (app/services/triage_learning.py: rewards, a belief per situation,
+          Thompson sampling).
 
 Human review is a re-entry: James's choice in the Email dialog runs the same graph again with his label,
 which the rules node accepts as decided. Held emails keep their text until then; ignored ones never do.
@@ -96,20 +97,31 @@ class TriageState(TypedDict, total=False):
     outcome: dict                 # what the action did (case opened/updated, ignored, held)
 
 
-def decide(model: Verdict | None, keywords: Verdict) -> Verdict:
-    """Combine the model's view with the keyword rule. Confident agreement is filed; anything else goes to James."""
+def decide(model: Verdict | None, keywords: Verdict, policy=None) -> Verdict:
+    """File the model's answer or hold the email for James. policy: a TriagePolicy that learns from James's
+    decisions; None = the starting rule (confident agreement is filed, anything else goes to James)."""
     if model is None:
         return keywords                                           # no model available: the rule decides, as before
-    if (model["confidence"] or 0) < AUTO_CONFIDENCE:
-        return {**model, "label": "review", "reason": f"model unsure ({model['confidence']:.0%}): {model['reason']}"}
-    if model["label"] == "not_outage" and keywords["label"] == "outage":
-        return {**model, "label": "review", "reason": f"model says not an outage, but the subject suggests one: {model['reason']}"}
-    return model
+    conf = model["confidence"] or 0
+    base = {**model, "model_label": model["label"], "keywords": keywords["label"]}   # kept for learning
+    disagree = model["label"] != keywords["label"]
+    if policy is None:
+        if conf < AUTO_CONFIDENCE:
+            return {**base, "label": "review", "reason": f"model unsure ({conf:.0%}): {model['reason']}"}
+        if model["label"] == "not_outage" and keywords["label"] == "outage":
+            return {**base, "label": "review", "reason": f"model and subject disagree: {model['reason']}"}
+        return base
+    action, why = policy.act(model["label"], conf, keywords["label"])
+    if action == "file":
+        return base
+    lead = {"spot check": "spot check", "model unsure": f"model unsure ({conf:.0%})"}.get(
+        why, "model and subject disagree" if disagree else "learned to ask")
+    return {**base, "label": "review", "reason": f"{lead}: {model['reason']}"}
 
 
-def build_graph(classifier_factory: Callable[[], Callable | None], actions=None):
+def build_graph(classifier_factory: Callable[[], Callable | None], actions=None, policy=None):
     """classifier_factory() returns a ModelClassifier or None. actions (an EmailIntake) carries out the verdict;
-    without actions the graph only classifies (used by the evaluation)."""
+    without actions the graph only classifies (used by the evaluation). policy: see decide()."""
 
     def rules(s: TriageState) -> dict:
         m = s["email"]
@@ -129,7 +141,7 @@ def build_graph(classifier_factory: Callable[[], Callable | None], actions=None)
 
     def decide_node(s: TriageState) -> dict:
         m = s["email"]
-        return {"verdict": decide(s.get("model_verdict"), keyword_verdict(m.subject))}
+        return {"verdict": decide(s.get("model_verdict"), keyword_verdict(m.subject), policy)}
 
     g = StateGraph(TriageState)
     g.add_node("rules", rules)

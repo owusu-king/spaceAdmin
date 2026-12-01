@@ -43,6 +43,23 @@ class Scenario:
     expect: dict = field(default_factory=dict)
 
 
+# Correspondence the scenarios are built from (development data in datares/).
+SCENARIO_THREADS = (
+    "ABL System Notice - ALERT! Unscheduled Outage_ SR-1118242 - Emergency Outage.rtf",
+    "BRK System Notice - Re_ Elevator maintenance for Brockman.rtf",
+    "GRB System Notice - Re_ GRB East elevator is out of order..rtf",
+    "KECK System Notice - KECK_ Re_ Elevator maintenance for Keck.rtf",
+    "OES System Notice - Notification of Planned Outage_ SR-1119085 - Scheduled Outage.rtf",
+)
+
+
+def dev_data_available() -> bool:
+    """The development data is present: the original records and the correspondence the scenarios use.
+    Evaluation, experiments, tests, notebooks and retraining need it; using the app does not."""
+    from app.config import PEOPLE_FILE, SPACE_FILE
+    return SPACE_FILE.exists() and PEOPLE_FILE.exists() and all((SOURCE_DIR / n).exists() for n in SCENARIO_THREADS)
+
+
 def _thread(name: str) -> str:
     return rtf_file_text(SOURCE_DIR / name)
 

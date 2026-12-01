@@ -1,4 +1,4 @@
-import { api, chip, errorBanner, esc, fmtDate, icon, modal, pct, skeleton, toast } from "../lib.js";
+import { api, appStatus, chip, errorBanner, esc, fmtDate, icon, lineChart, modal, pct, skeleton, toast } from "../lib.js";
 import { setCrumbs } from "../app.js";
 
 const NAMES = { space_admin: ["Space Administrator Agent", "Finds and ranks suitable space"], outage: ["Outage Agent", "Reviews outages and conflicts"] };
@@ -7,8 +7,8 @@ const STRATEGY = { A_rule_based: "Rules", B_model_based: "Model", C_combined: "R
 export async function render(main) {
   setCrumbs([{ label: "Agents" }]);
   main.innerHTML = `<div class="page-head"><div><h1>Agents</h1><p>Space and outage agents</p></div></div><div id="body">${skeleton(8)}</div>`;
-  let ag, ev, ex, act;
-  try { [ag, ev, ex, act] = await Promise.all([api("/agents"), api("/evaluation"), api("/experiments"), api("/activity?limit=200")]); }
+  let ag, ev, ex, act, st, lr;
+  try { [ag, ev, ex, act, st, lr] = await Promise.all([api("/agents"), api("/evaluation"), api("/experiments"), api("/activity?limit=200"), appStatus(), api("/learning")]); }
   catch (e) { main.querySelector("#body").innerHTML = errorBanner(e); return; }
   const fig = (label, v, cap) => `<div class="kpi"><div class="overline">${label}</div><div class="fig">${v}</div><div class="cap">${cap}</div></div>`;
   const comp = ex?.competition, coop = ex?.cooperation?.summary;
@@ -27,12 +27,51 @@ export async function render(main) {
     <div class="acc">
       ${row("eval", "Evaluation", ev ? `${ev.scenarios.length} scenarios · ${fmtDate(ev.generated)}` : "Not run")}
       ${row("exp", "Experiments", "Cooperation and competition")}
+      ${row("learn", "Learning", learnMeta(lr))}
       ${row("comm", "Communication", "Agent to agent")}
-      ${row("log", "Activity log", `${act.audit.length} events`)}
+      ${row("log", "Activity log", `${act.audit.length} event${act.audit.length === 1 ? "" : "s"}`)}
     </div>`;
   main.querySelectorAll("[data-agent]").forEach(b => b.onclick = () => agentDialog(ag.agents[+b.dataset.agent]));
-  const open = { eval: () => evalDialog(ev, () => render(main)), exp: () => expDialog(ex, () => render(main)), comm: commDialog, log: () => logDialog(act) };
+  const dev = st.dev_data;     // re-running needs the development data in datares/; the saved results show either way
+  const open = { eval: () => evalDialog(ev, () => render(main), dev), exp: () => expDialog(ex, () => render(main), dev), comm: commDialog, log: () => logDialog(act), learn: () => learnDialog(lr) };
   main.querySelectorAll("[data-row]").forEach(b => b.onclick = () => open[b.dataset.row]());
+}
+
+// ------------------------------------------------------------------ learning from your decisions (email triage)
+const CTX = { outage_agree: "Outage · subject agrees", outage_disagree: "Outage · subject disagrees",
+  not_agree: "Not outage · subject agrees", not_disagree: "Not outage · subject disagrees" };
+const act = c => c.action === "file" ? "Files" : '<span class="muted">Asks you</span>';
+
+function learnMeta(l) {
+  const r = l.replay?.policies;
+  const n = l.live.feedback;
+  return r ? `Reward ${r.fixed.mean_reward.toFixed(2)} → ${r.learning.mean_reward.toFixed(2)} per email · ${n} decision${n === 1 ? "" : "s"} from you`
+    : `${n} decision${n === 1 ? "" : "s"} from you`;
+}
+
+function learnDialog(l) {
+  const r = l.replay, live = l.live, P = r?.policies;
+  const fig = (label, v, cap) => `<div class="kpi"><div class="overline">${label}</div><div class="fig">${v}</div><div class="cap">${cap}</div></div>`;
+  const body = `
+    ${P ? `<div class="kpis mini" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+      ${fig("Reward per email", P.learning.mean_reward.toFixed(2), `Fixed rule ${P.fixed.mean_reward.toFixed(2)}`)}
+      ${fig("Missed outages", P.learning.missed_outages.toFixed(1), `Fixed rule ${P.fixed.missed_outages.toFixed(0)}`)}
+      ${fig("Asked you", P.learning.held.toFixed(0), `Fixed rule ${P.fixed.held.toFixed(0)}`)}</div>
+      <div class="overline">Reward over time <span class="muted" style="text-transform:none;letter-spacing:0">· rolling ${r.curve.window} emails</span>
+        <span class="legend" style="float:right"><span><i style="background:var(--series-1)"></i>Learning</span><span><i style="background:var(--series-2)"></i>Fixed rule</span><span><i style="background:var(--line-strong)"></i>Best in hindsight</span></span></div>
+      <div id="lr-chart" style="margin:6px 0 20px"></div>` : `<p class="muted">Run <span class="mono">python -m app.learning_eval</span>.</p>`}
+    <table class="t plain"><thead><tr><th>Model says</th><th>Start</th>${r ? "<th>Learned</th>" : ""}<th>Now</th><th class="r">Model wrong</th></tr></thead><tbody>
+      ${Object.keys(CTX).map(c => `<tr><td>${CTX[c]}</td><td>${act(live.start[c])}</td>${r ? `<td>${act(r.final[c])}</td>` : ""}
+        <td>${act(live.contexts[c])}</td><td class="r mono">${Math.round(live.contexts[c].error_rate * 100)}%</td></tr>`).join("")}</tbody></table>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">${live.feedback} decision${live.feedback === 1 ? "" : "s"} from you so far.</p>`;
+  const d = modal({ title: "Learning", meta: r ? `${r.emails} labelled emails · ${r.seeds} orders` : "", size: "lg", body,
+    footer: `<button class="btn" data-close>Close</button>` });
+  const el = d.el.querySelector("#lr-chart");
+  if (el) lineChart(el, [
+    { name: "Learning", color: "var(--series-1)", values: r.curve.learning },
+    { name: "Fixed rule", color: "var(--series-2)", values: r.curve.fixed },
+    { name: "Best in hindsight", color: "var(--line-strong)", values: r.curve.hindsight }],
+    { yLabel: "Reward", width: Math.max(320, el.clientWidth), height: 170, ticks: 4 });
 }
 
 const row = (key, title, meta) => `<button class="acc-row" data-row="${key}"><span class="acc-title">${title}</span><span class="acc-meta">${meta}</span>${icon("chev", "chev")}</button>`;
@@ -55,13 +94,14 @@ function commDialog() {
       <li><span class="qnum">3</span><span class="grow">Options return to the case.</span></li></ol>`, footer: `<button class="btn" data-close>Close</button>` });
 }
 
-function evalDialog(res, onDone) {
+function evalDialog(res, onDone, canRun) {
   const body = r => !r ? `<p class="muted">Not run yet.</p>` : `
     <table class="t plain"><thead><tr><th>Scenario</th><th class="r">Passed</th></tr></thead><tbody>
       ${r.scenarios.map(s => `<tr title="${esc(s.checks.map(c => `${c.passed ? "✓" : "✗"} ${c.check}`).join("\n"))}"><td>${esc(s.title)}${s.passed < s.total ? `<div style="margin-top:4px">${s.checks.filter(c => !c.passed).map(c => chip("conflicting", c.check)).join(" ")}</div>` : ""}</td>
         <td class="r">${s.passed === s.total ? chip("confirmed", `${s.passed}/${s.total}`) : `<span class="mono">${s.passed}/${s.total}</span>`}</td></tr>`).join("")}</tbody></table>`;
   const d = modal({ title: "Evaluation", meta: res ? `${res.passed}/${res.total} checks · ${fmtDate(res.generated, true)}` : "", size: "lg", body: body(res),
-    footer: `<button class="btn" data-close>Close</button><button class="btn primary" id="run">${icon("refresh")}Run again</button>` });
+    footer: `<button class="btn" data-close>Close</button>${canRun ? `<button class="btn primary" id="run">${icon("refresh")}Run again</button>` : ""}` });
+  if (!canRun) return;
   d.el.querySelector("#run").onclick = async e => {
     const b = e.currentTarget, label = b.innerHTML;
     b.disabled = true; b.textContent = "Running…";
@@ -71,7 +111,7 @@ function evalDialog(res, onDone) {
   };
 }
 
-function expDialog(res, onDone) {
+function expDialog(res, onDone, canRun) {
   const body = r => {
     if (!r) return `<p class="muted">Not run yet.</p>`;
     const s = r.cooperation.summary, c = r.competition;
@@ -86,7 +126,8 @@ function expDialog(res, onDone) {
       <p class="muted" style="font-size:13px;margin:12px 0 0">${c.setup.injected_errors} synthetic errors.</p>`;
   };
   const d = modal({ title: "Experiments", size: "lg", body: body(res),
-    footer: `<button class="btn" data-close>Close</button><button class="btn primary" id="run">${icon("refresh")}Run again</button>` });
+    footer: `<button class="btn" data-close>Close</button>${canRun ? `<button class="btn primary" id="run">${icon("refresh")}Run again</button>` : ""}` });
+  if (!canRun) return;
   d.el.querySelector("#run").onclick = async e => {
     const b = e.currentTarget, label = b.innerHTML;
     b.disabled = true; b.textContent = "Running…";

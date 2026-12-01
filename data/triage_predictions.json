@@ -1,0 +1,3419 @@
+{
+"generated": "2026-12-01T13:30:19",
+"model": "qwen3:8b",
+"emails": 379,
+"seconds": 359.2,
+"rows": [
+{
+"id": 0,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 1,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 2,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 3,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 4,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 5,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 6,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 7,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 8,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 9,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 10,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 11,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 12,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 13,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 14,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 15,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 16,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 17,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 18,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 19,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 20,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 21,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 22,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 23,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 24,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 25,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 26,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 27,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 28,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 29,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 30,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 31,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 32,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 33,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 34,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 35,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 36,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 37,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 38,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 39,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 40,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 41,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 42,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 43,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 44,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 45,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 46,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 47,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 48,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 49,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 50,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 51,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 52,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 53,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 54,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 55,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 56,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 57,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 58,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 59,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 60,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 61,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 62,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 63,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 64,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 65,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 66,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 67,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 68,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 69,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 70,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 71,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 72,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 73,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 74,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 75,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 76,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 77,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 78,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 79,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 80,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 81,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 82,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 83,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 84,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 85,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 86,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 87,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 88,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 89,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 90,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 91,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 92,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 93,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 94,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 95,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 96,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 97,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 98,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 99,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 100,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 101,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 102,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 103,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 104,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 105,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 106,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 107,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 108,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 109,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 110,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 111,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 112,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 113,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 114,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 115,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 116,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 117,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 118,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 119,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 120,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 121,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 122,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 123,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 124,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 125,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 126,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 127,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 128,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 129,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 130,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 131,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 132,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 133,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 134,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 135,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 136,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 137,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 138,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 139,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 140,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 141,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 142,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 143,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 144,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 145,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 146,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 147,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 148,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 149,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.9
+},
+{
+"id": 150,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 151,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 152,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 153,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 154,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 155,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 156,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 157,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 158,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 159,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 160,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 161,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 162,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 163,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 164,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 165,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 166,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 167,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 168,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 169,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 170,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 171,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 172,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 173,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 174,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 175,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 176,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 177,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 178,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 179,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 180,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 181,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 182,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 183,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 184,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 185,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 186,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 187,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 188,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 189,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 190,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 191,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 192,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 193,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 194,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 195,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 196,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 197,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 198,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 199,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 200,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 201,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 202,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 203,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 204,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 205,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 206,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 207,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 208,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 209,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 210,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 211,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 212,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.9
+},
+{
+"id": 213,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 214,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 215,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 216,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 217,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 218,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 219,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 220,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 221,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 222,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 223,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 224,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 225,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 226,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 227,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 228,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 229,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 230,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 231,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 232,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 233,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 234,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 235,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 236,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 237,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 238,
+"source": "supplied",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 239,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 240,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 241,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 242,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 243,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 244,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 245,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 246,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 247,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 248,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 249,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 250,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 251,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 252,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 253,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 254,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 255,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 256,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 257,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 258,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 259,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 260,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 261,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 262,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 263,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 264,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 265,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 266,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 267,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 268,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 269,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 270,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 271,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 272,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 273,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 274,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 275,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 276,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 277,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 278,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 279,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 280,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 281,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 282,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 283,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 284,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 285,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 286,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 287,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 288,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 289,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 290,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 291,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 292,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 293,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 294,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 295,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 296,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 297,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 298,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 299,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 300,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 301,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 302,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 303,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 304,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 305,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 306,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 307,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 308,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 309,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 310,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 311,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 312,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 313,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 314,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 315,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 316,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 317,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 318,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 319,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 320,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 321,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 322,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 323,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 324,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 325,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 326,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 327,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 328,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 329,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 330,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 331,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 332,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 333,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 334,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 335,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 336,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 337,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 338,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 339,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 340,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 341,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 342,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 343,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 344,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 345,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 346,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 347,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 348,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 349,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 350,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 351,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 352,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 353,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 354,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 355,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 356,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 357,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 358,
+"source": "supplied",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 359,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 360,
+"source": "supplied",
+"truth": "outage",
+"rule": true,
+"keywords": "outage",
+"model": null,
+"confidence": null
+},
+{
+"id": 361,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 362,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 363,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 364,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 365,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 366,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 367,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 368,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 369,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 370,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 371,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 372,
+"source": "synthetic",
+"truth": "not_outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "not_outage",
+"confidence": 0.95
+},
+{
+"id": 373,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 374,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 375,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 376,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 377,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+},
+{
+"id": 378,
+"source": "synthetic",
+"truth": "outage",
+"rule": false,
+"keywords": "not_outage",
+"model": "outage",
+"confidence": 0.95
+}
+]
+}

@@ -1,4 +1,4 @@
-import { api, chip, errorBanner, esc, fmtDate, fmtWindow, icon, modal, noteCases, openPanel, skeleton, toast } from "../lib.js";
+import { api, chip, errorBanner, esc, fmtDate, fmtWindow, icon, loadError, modal, noRecords, noteCases, openPanel, skeleton, toast } from "../lib.js";
 import { setCrumbs } from "../app.js";
 
 let VIEW = "upcoming";
@@ -12,7 +12,11 @@ export async function render(main) {
   main.querySelector("#rev").onclick = () => newOutageCase();
   let d, ev, inbox;
   try { [d, ev, inbox] = await Promise.all([api("/outages"), api("/events"), api("/inbox")]); }
-  catch (e) { main.querySelector("#body").innerHTML = errorBanner(e); return; }
+  catch (e) {
+    main.querySelector("#body").innerHTML = loadError(e);
+    if (noRecords(e)) main.querySelector("#rev").remove();
+    return;
+  }
   const now = new Date();
   const upcoming = d.history.filter(h => h.start && new Date(h.end || h.start) >= now).reverse();
   const past = d.history.filter(h => !h.start || new Date(h.end || h.start) < now);
@@ -232,20 +236,21 @@ export async function newOutageCase() {
     <div class="dr-body">${skeleton(6)}</div>
     <div class="dr-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="go">Run analysis</button></div>`, { modal: true });
   let src;
-  try { src = await api("/sources"); } catch (e) { p.el.querySelector(".dr-body").innerHTML = errorBanner(e); return; }
+  try { src = await api("/sources"); } catch (e) { p.el.querySelector(".dr-body").innerHTML = loadError(e); return; }
+  const onFile = src.messages.length > 0;
   p.el.querySelector(".dr-body").innerHTML = `
-    <div class="tabs" style="margin-top:0" role="tablist">
+    <div class="tabs" style="margin-top:0" role="tablist" ${onFile ? "" : "hidden"}>
       <button class="on" data-t="msg">Notice</button><button data-t="thread">Thread</button><button data-t="paste">Paste</button></div>
-    <div data-p="msg"><div class="field"><label for="ms">Message</label><input class="input" id="mf" placeholder="Filter" style="margin-bottom:8px">
+    <div data-p="msg" ${onFile ? "" : "hidden"}><div class="field"><label for="ms">Message</label><input class="input" id="mf" placeholder="Filter" style="margin-bottom:8px">
       <select class="input" id="ms" size="12" style="height:auto">${src.messages.map(m => `<option value="${m.id}">${esc(fmtDate(m.date))} · ${esc(m.subject)}</option>`).join("")}</select></div></div>
     <div data-p="thread" hidden><div class="field"><label for="th">Thread</label>
       <select class="input" id="th">${src.threads.map(t => `<option>${esc(t)}</option>`).join("")}</select>
 </div></div>
-    <div data-p="paste" hidden><div class="field"><label for="tx">Notice text</label>
+    <div data-p="paste" ${onFile ? "hidden" : ""}><div class="field"><label for="tx">Notice text</label>
       <textarea class="input" id="tx" rows="12" placeholder="From: …&#10;Subject: …&#10;Date: …&#10;&#10;Body"></textarea>
 </div></div>
 `;
-  let tab = "msg";
+  let tab = onFile ? "msg" : "paste";
   p.el.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
     tab = b.dataset.t;
     p.el.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === b));

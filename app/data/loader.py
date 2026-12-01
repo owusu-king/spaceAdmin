@@ -148,6 +148,10 @@ def _quality_report(spaces: pd.DataFrame, people: pd.DataFrame) -> dict:
     }
 
 
+class RecordsMissing(FileNotFoundError):
+    """No space and people records yet: the app starts empty and asks for them in Settings."""
+
+
 def load_dataset(use_cache: bool = True, space_file=None, people_file=None, write_cache: bool = True) -> Dataset:
     """Load and validate the records. By default the active version (newest accepted snapshot from the records
     pipeline, else the original exports in datares/); explicit files are used to validate a new version."""
@@ -157,7 +161,8 @@ def load_dataset(use_cache: bool = True, space_file=None, people_file=None, writ
     space_file, people_file = Path(space_file), Path(people_file)
     for f in (space_file, people_file):
         if not f.exists():
-            raise FileNotFoundError(f"Source file not found: {f}")
+            raise RecordsMissing(f"Records not found: {f}. Connect them in Settings, or put SpaceRecords.xlsx and "
+                                 "Report_PeopleRecords.xlsx in datares/.")
     stamp = (CACHE_VERSION, str(space_file), space_file.stat().st_mtime, str(people_file), people_file.stat().st_mtime)
     cache = DATA_DIR / "dataset_cache.pkl"
     if use_cache and cache.exists():

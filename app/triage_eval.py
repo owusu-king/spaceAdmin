@@ -112,10 +112,36 @@ def run(model: str = "qwen3:8b", limit: int | None = None, save: bool = True) ->
     return res
 
 
+def collect_predictions(model: str = "qwen3:8b", limit: int | None = None) -> dict:
+    """The model's answer for every labelled email, saved to data/triage_predictions.json. The learning evaluation
+    (python -m app.learning_eval) replays these, so it needs no model and runs in seconds."""
+    from app.voice.llm import OllamaChat
+    rows = dataset()[:limit] if limit else dataset()
+    clf, out, t0 = ModelClassifier(OllamaChat(model)), [], time.perf_counter()
+    for i, r in enumerate(rows):
+        e = r["email"]
+        rule = rule_verdict(e.sender, e.subject, e.body) is not None
+        mv = None if rule else clf(e.sender, e.subject, e.body)        # rules settle these without the model
+        out.append({"id": i, "source": r["source"], "truth": r["label"], "rule": rule,
+                    "keywords": keyword_verdict(e.subject)["label"],
+                    "model": mv["label"] if mv else None, "confidence": mv["confidence"] if mv else None})
+        if (i + 1) % 25 == 0:
+            log.info(f"triage predictions {i + 1}/{len(rows)}")
+    res = {"generated": datetime.now().isoformat(timespec="seconds"), "model": model, "emails": len(out),
+           "seconds": round(time.perf_counter() - t0, 1), "rows": out}
+    (DATA_DIR / "triage_predictions.json").write_text(json.dumps(res, indent=0), encoding="utf-8")
+    return res
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--predictions", action="store_true", help="only save the model's answer per email (for learning_eval)")
     a = ap.parse_args()
+    if a.predictions:
+        r = collect_predictions(a.model, a.limit)
+        print(f"saved {r['emails']} predictions in {r['seconds']} s")
+        raise SystemExit
     out = run(a.model, a.limit)
     print(json.dumps({k: out[k] for k in ("emails", "labels", "strategies", "seconds_per_email")}, indent=1))

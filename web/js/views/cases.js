@@ -1,4 +1,4 @@
-import { api, chip, empty, errorBanner, esc, fmtDate, fmtNum, fmtWindow, icon, miniBar, modal, notOnRecord, pct, roomKey, skeleton, toast, val } from "../lib.js";
+import { api, appStatus, chip, connectRecords, empty, errorBanner, esc, fmtDate, fmtNum, fmtWindow, icon, miniBar, modal, notOnRecord, pct, roomKey, skeleton, toast, val } from "../lib.js";
 import { refreshCounts, setCrumbs } from "../app.js";
 import { newOutageCase } from "./outages.js";
 import { newSpaceRequest } from "./spaces.js";
@@ -18,9 +18,13 @@ async function list(main) {
     <div id="body">${skeleton(5)}</div>`;
   main.querySelector("#ns").onclick = () => newSpaceRequest();
   main.querySelector("#no").onclick = () => newOutageCase();
-  let rows;
-  try { rows = await api("/cases"); } catch (e) { main.querySelector("#body").innerHTML = errorBanner(e); return; }
-  if (!rows.length) { main.querySelector("#body").innerHTML = `<div class="panel">${empty("No cases yet.")}</div>`; return; }
+  let rows, st;
+  try { [rows, st] = await Promise.all([api("/cases"), appStatus()]); } catch (e) { main.querySelector("#body").innerHTML = errorBanner(e); return; }
+  if (!st.records) main.querySelector(".page-head .actions").remove();
+  if (!rows.length) {
+    main.querySelector("#body").innerHTML = st.records ? `<div class="panel">${empty("No cases yet.")}</div>` : connectRecords();
+    return;
+  }
   const groups = { open: rows.filter(c => OPEN.includes(c.status)), closed: rows.filter(c => !OPEN.includes(c.status)), all: rows };
   const labels = { open: "To review", closed: "Decided", all: "All" };
   const item = c => `<button class="cl-row" data-case="${esc(c.id)}">

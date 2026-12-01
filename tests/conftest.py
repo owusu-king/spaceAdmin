@@ -31,3 +31,15 @@ def isolated_records(tmp_path_factory):
     rec.RECORDS_DIR, rec.CURRENT = tmp, tmp / "current.json"
     yield
     rec.RECORDS_DIR, rec.CURRENT = saved
+
+
+def pytest_collection_modifyitems(config, items):
+    """Most tests use the development data in datares/. Without it (a clean copy of the app) they are skipped;
+    test_clean_start still checks that the app runs with no data."""
+    from app.scenarios import dev_data_available
+    if dev_data_available():
+        return
+    skip = pytest.mark.skip(reason="needs the development data in datares/ (see README, Starting from scratch)")
+    for item in items:
+        if "test_clean_start" not in item.nodeid:
+            item.add_marker(skip)

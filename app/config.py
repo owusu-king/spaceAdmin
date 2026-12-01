@@ -20,7 +20,9 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
 load_dotenv(ENV_FILE, override=False)
-SOURCE_DIR = ROOT / "datares"          # original materials, never modified
+# Development data: the original records and correspondence (not needed to run the app; see README "Starting from
+# scratch"). FAI_SOURCE_DIR points elsewhere, e.g. an empty folder to try the app without data.
+SOURCE_DIR = Path(os.environ.get("FAI_SOURCE_DIR") or ROOT / "datares")
 DATA_DIR = ROOT / "data"               # derived/cache files and app database
 MODEL_DIR = ROOT / "models"            # trained artifacts
 WEB_DIR = ROOT / "web"
