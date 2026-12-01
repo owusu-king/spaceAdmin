@@ -1,6 +1,7 @@
 """Spoken conversation with the Space Administrator Agent, as a LangGraph graph.
 
-    user turn ─► understand ─┬─► chat ─────────────────────────────────► END   small talk, stop (silent for "okay")
+    user turn ─► screen ─┬─► (declined) ───────────────────────────────► END   harmful, injection, personal data
+                         └─► understand ─┬─► chat ──────────────────────► END   small talk, stop (silent for "okay")
                              ├─► outages ──────────────────────────────► END   outages, holidays, conflicts (records)
                              ├─► status ───────────────────────────────► END   "what are you doing?"
                              ├─► building ─────────────────────────────► END   "what is BRC?" (from the records)
@@ -8,6 +9,10 @@
                              ├─► refuse ───────────────────────────────► END   approve / assign: stays with James
                              └─► resolve ─┬─► ask ─────────────────────► END   missing or unclear detail
                                           └─► search ─► respond ───────► END   agent ran; spoken summary
+                                                         (reflect: each sentence checked against the report)
+
+* screen      rules check the request before the LLM sees it (app/voice/safety.py); a match is declined with a
+              short reason and what the assistant can do instead.
 
 * understand  the local LLM turns what was said into an intent and request fields (JSON schema output).
               Rules back it up: availability questions, buildings, "save it as a case", approvals, the speaker's
@@ -20,7 +25,9 @@
 * search      says what it is about to do, then runs the existing Space Administrator Agent unchanged
               (same rules, evidence, limits). Each agent step is streamed live so James sees the process.
 * respond     the LLM summarizes the agent's report in 2-3 spoken sentences, using only the report,
-              including briefly how the result was reached.
+              including briefly how the result was reached. Reflection: before a sentence is spoken it is checked
+              against the report (numbers must be on record, no "assigned/booked"); failing sentences are dropped,
+              and if none is left a safe sentence is built from the report.
 * save        "save it as a case": saves the latest agent result (the rooms it found) as a space case for review.
 * refuse      approving or assigning is never done by the assistant; it says where to do it.
 * outages     answered from the outage records and the campus calendar (app/voice/outage_answers.py), never from the
@@ -53,7 +60,7 @@ from langchain_core.runnables import RunnableConfig
 
 from app.agents.schemas import FUNCTIONS, SpaceRequest
 from app.logging_setup import get_logger
-from app.voice import outage_answers
+from app.voice import outage_answers, safety
 from app.voice.outage_answers import is_outage_question
 
 log = get_logger("voice.conversation")
@@ -230,6 +237,8 @@ class ConvState(TypedDict, total=False):
     saved: dict | None           # {"case_id", "run_id"} of the last save
     reply: str
     interrupted: bool
+    screened: str | None         # category of a declined request (app/voice/safety.py), else None
+    reflection: dict | None      # what the reflection step checked and dropped in the last reply
 
 
 def _cfg(config: RunnableConfig, key: str):
@@ -250,20 +259,24 @@ def _speak(text: str) -> None:
         w({"sentence": rest.strip()})
 
 
-def _stream_reply(llm, messages: list[dict], cancel: threading.Event | None) -> tuple[str, bool]:
-    """Stream the LLM reply, emitting each complete sentence as soon as it is ready."""
+def _stream_reply(llm, messages: list[dict], cancel: threading.Event | None, allow=None) -> tuple[str, bool]:
+    """Stream the LLM reply, emitting each complete sentence as soon as it is ready.
+    allow(sentence) -> bool is the reflection check: a sentence it rejects is never spoken."""
     w, buf, said = get_stream_writer(), "", []
+
+    def emit(sentence: str) -> None:
+        if allow is None or allow(sentence):
+            said.append(sentence)
+            w({"sentence": sentence})
     for piece in llm.chat_stream(messages, cancel):
         buf += piece
         while (m := SENTENCE_END.search(buf)):
             sentence, buf = buf[: m.end()].strip(), buf[m.end():]
-            said.append(sentence)
-            w({"sentence": sentence})
+            emit(sentence)
     if cancel is not None and cancel.is_set():
         return " ".join(said), True
     if buf.strip():
-        said.append(buf.strip())
-        w({"sentence": buf.strip()})
+        emit(buf.strip())
     return " ".join(said), False
 
 
@@ -314,6 +327,18 @@ class SpaceConversation:
         self.graph = self._build().compile(checkpointer=InMemorySaver())
 
     # ------------------------------------------------------------------------------ nodes
+    def screen(self, state: ConvState) -> dict:
+        """Input validation: decline harmful, injection and personal-data requests before the LLM sees them."""
+        hit = safety.screen(state["messages"][-1]["content"])
+        if not hit:
+            return {"screened": None}
+        category, text = hit
+        log.warning(f"request declined category={category}")        # the text itself is not logged
+        get_stream_writer()({"step": f"Declined: {category.replace('_', ' ')}", "tool": "screen", "ok": False})
+        _speak(text)
+        return {"screened": category, "intent": "declined", "reply": text, "interrupted": False,
+                "messages": [{"role": "assistant", "content": text}]}
+
     def understand(self, state: ConvState, config: RunnableConfig) -> dict:
         llm = _cfg(config, "llm")
         user = state["messages"][-1]["content"]
@@ -615,10 +640,21 @@ class SpaceConversation:
             _speak(notes)
         user = (f"{state['messages'][-1]['content']}\n\n(Their request now: {self._describe(state['slots']).replace(' · ', ', ')}. "
                 "Tell them what the search found.)")
+        # reflection: every sentence is checked against the report before it is spoken
+        check = safety.Reflection(r, state["messages"][-1]["content"], state.get("slots") or {}, notes)
         text, cut = _stream_reply(_cfg(config, "llm"), [{"role": "system", "content": prompt},
-                                                        {"role": "user", "content": user}], _cfg(config, "cancel"))
+                                                        {"role": "user", "content": user}], _cfg(config, "cancel"),
+                                  allow=check.allow)
+        if check.dropped:
+            n = len(check.dropped)
+            get_stream_writer()({"step": f"Checked the reply: removed {n} unsupported sentence{'s' if n > 1 else ''}",
+                                 "tool": "reflect", "ok": True})
+            if not text and not cut:                       # nothing safe was left: say what the report says
+                text = safety.fallback_sentence(r)
+                _speak(text)
         text = f"{notes} {text}".strip() if notes else text
-        return {"reply": text, "messages": [{"role": "assistant", "content": text}], "interrupted": cut}
+        return {"reply": text, "messages": [{"role": "assistant", "content": text}], "interrupted": cut,
+                "reflection": check.summary()}
 
     def save(self, state: ConvState, config: RunnableConfig) -> dict:
         full, saved = state.get("full_report"), state.get("saved") or {}
@@ -650,10 +686,11 @@ class SpaceConversation:
     # ------------------------------------------------------------------------------ graph
     def _build(self) -> StateGraph:
         g = StateGraph(ConvState)
-        for name in ("understand", "resolve", "ask", "chat", "search", "respond", "save", "refuse", "outages", "status",
+        for name in ("screen", "understand", "resolve", "ask", "chat", "search", "respond", "save", "refuse", "outages", "status",
                      "building"):
             g.add_node(name, getattr(self, name))
-        g.add_edge(START, "understand")
+        g.add_edge(START, "screen")
+        g.add_conditional_edges("screen", lambda s: END if s.get("screened") else "understand", [END, "understand"])
         route = {"small_talk": "chat", "stop": "chat", "ack": "chat", "save_case": "save", "approve_or_assign": "refuse",
                  "outage_question": "outages", "status": "status", "building_info": "building"}
         g.add_conditional_edges("understand", lambda s: route.get(s["intent"], "resolve"),
