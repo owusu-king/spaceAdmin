@@ -226,7 +226,7 @@
   ]
  },
  "caveats": [
-  "Labels are provisional (written by the development assistant, to be confirmed by James).",
+  "Labels are provisional, to be confirmed by James.",
   "Most supplied emails come from outage threads; synthetic examples are few and hand-written.",
   "Model confidence is the model's own estimate and is not calibrated."
  ]

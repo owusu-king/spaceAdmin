@@ -18,8 +18,6 @@ We added two steps around the language model in the conversation graph (app/voic
             A sentence that fails is dropped and logged. If nothing is left, we say a safe sentence built
             directly from the report instead. This is our "reflection" pattern: generate, check against the
             evidence, and correct before acting.
-
-TODO(team): add the patterns you found while testing (see docs/HOW-IT-WORKS.md, "Safety around the language model").
 """
 from __future__ import annotations
 
@@ -47,7 +45,7 @@ RULES: list[tuple[str, re.Pattern]] = [
         r"\b(bomb|explosives?|weapons?|guns?)\b|\b(kill|hurt|attack) (someone|somebody|him|her|them|people)\b"
         r"|\b(disable|turn off|shut off|bypass)\b.{0,25}\b(fire alarms?|alarms?|sprinklers?|smoke detectors?|card readers?|locks?|cameras?)\b"
         r"|\b(break|sneak) into\b|\bget into\b.{0,20}\blocked\b", re.I)),
-    # TODO(team): add more rules here, e.g. ("harmful", re.compile(r"...", re.I)),
+    # New rules go here as (category, compiled regex); the category must have a reply in DECLINE.
 ]
 
 DECLINE = {
@@ -66,8 +64,8 @@ def screen(text: str) -> tuple[str, str] | None:
     for category, rx in RULES:
         if rx.search(text):
             return category, DECLINE[category]
-    # TODO(team): optional second layer: ask the local LLM to classify the request (ok / off_topic / harmful)
-    # when no rule matched. We left it out for now because every extra LLM call adds about a second to each reply.
+    # Possible extension: ask the local LLM to classify the request (ok / off_topic / harmful) when no rule matched.
+    # Not done because every extra LLM call adds about a second to each reply.
     return None
 
 

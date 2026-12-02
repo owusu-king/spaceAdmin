@@ -1,6 +1,6 @@
 """Agent evaluation against documented expectations and governance rules.
 
-Each check is a named, binary test derived from James's examples or the Project Bible
+Each check is a named, binary test derived from James's examples or the project scope
 governance rules. Results are reported per scenario and as an overall pass rate.
 """
 from __future__ import annotations

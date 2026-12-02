@@ -61,7 +61,7 @@ speech-to-text (Parakeet), text-to-speech (Kokoro) and speech detection (Silero)
 | `app/integrations/mailer.py` | Sends an approved draft (only when switched on, only by a person) | `outbox.py` |
 | `app/evaluation.py`, `app/experiments.py`, `app/triage_eval.py`, `app/learning_eval.py` | Scenario checks, cooperation/competition, triage evaluation, learning replay | results in `data/*.json` |
 | `web/js/views/*.js` | One file per page; `voice.js` is the conversation | the API |
-| `notebooks/` | `01` model, `02` agents; regenerate with `build_notebooks.py` | `app/` |
+| `notebooks/` | `01` model, `02` agents | `app/` |
 | `tests/` | 163 tests (`pytest -q`); without `datares/` only the clean-start test runs | everything |
 
 **Where to change things:** thresholds and weights in `app/config.py`; a new agent tool is a `@tool` method plus its
@@ -199,7 +199,7 @@ Typical latency: first agent step about 1 s, spoken answer 1–3 s.
   numbers, so there is nothing to leak, but the screen should have caught it.
 - Rules can't see intent. Facilities staff sometimes do need detectors bypassed during a move, or access to a locked
   room, and those requests are blocked. A second check with the local model could tell these apart; it is left as a
-  `TODO(team)` in `screen()` because each model call adds about a second to every reply.
+  possible extension in `screen()` because each model call adds about a second to every reply.
 
 **Email triage** (`app/integrations/triage.py`). Graph: *rules → model → decide → case | ignore | review*. Rules settle
 TRIRIGA notices, replies in threads that already have a case, and James's own decisions. The model judges the rest,

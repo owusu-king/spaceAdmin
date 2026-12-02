@@ -12,6 +12,9 @@ datares/
 data/events.db
 # secrets and local variables: never publish
 .env
+# local editor settings
+.vscode/
+.idea/
 !.env.example
 # local voice models (large binaries; download with the README voice setup)
 models/voice/

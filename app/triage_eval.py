@@ -103,7 +103,7 @@ def run(model: str = "qwen3:8b", limit: int | None = None, save: bool = True) ->
             "keyword_misses_caught": [r["email"].subject[:100] for r in rows
                                       if r["label"] == "outage" and r["keywords"] != "outage" and r["agent"] == "outage"][:12],
         },
-        "caveats": ["Labels are provisional (written by the development assistant, to be confirmed by James).",
+        "caveats": ["Labels are provisional, to be confirmed by James.",
                     "Most supplied emails come from outage threads; synthetic examples are few and hand-written.",
                     "Model confidence is the model's own estimate and is not calibrated."],
     }

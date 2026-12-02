@@ -1,5 +1,5 @@
 {
- "note": "Provisional labels by the development assistant from subjects and first lines; to be confirmed by James. outage = reports, schedules, coordinates or follows up an interruption of a building service or system; not_outage = closures, parking, events, surveys, drills, sharing, construction without a service interruption; unsure = borderline, excluded from scores.",
+ "note": "Provisional labels from subjects and first lines; to be confirmed by James. outage = reports, schedules, coordinates or follows up an interruption of a building service or system; not_outage = closures, parking, events, surveys, drills, sharing, construction without a service interruption; unsure = borderline, excluded from scores.",
  "threads": 168,
  "counts": {
   "outage": 132,

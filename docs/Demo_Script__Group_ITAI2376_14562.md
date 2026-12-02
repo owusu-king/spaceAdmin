@@ -43,5 +43,4 @@ Each member speaks in their own part, which matches the contributions in the REA
 - **Bartel isn't found:** use "Chemistry needs a research lab of 400 square feet" instead.
 - **A spoken answer runs long:** talk over it. That interrupts it, which is worth showing anyway.
 - **You're over 5 minutes:** cut the Model flags scene (2:50) first, then the safety typing (1:50).
-
-<!-- TODO(team): after recording, check the video shows all four names in the opening credits. -->
+- **Before uploading:** check the video shows all four names in the opening credits.
