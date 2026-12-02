@@ -15,7 +15,7 @@ correspondence he supplied. The agents prepare analyses and drafts; a human alwa
 | Zain Ahmed | Platform, web app and evaluation | Case review flow, web interface, Settings and live connections, evaluation plan | `app/api.py`, `app/services/` (cases, settings, outbox), `app/data/records.py`, `web/`, `app/evaluation.py`, `app/experiments.py`, `tests/`, notebook 02 | In the report, §9 |
 
 
-**Deliverables:** [FN_Report_KingOwusu_Group_ITAI2376_14562.pdf], demo video (`Demo__Group_ITAI2376_14562.mp4`), video script ([docs/Demo_Script__Group_ITAI2376_14562.md](docs/Demo_Script__Group_ITAI2376_14562.md)) and this repository. The report is built from `docs/team.json` with `.venv\Scripts\python docs\report\build_report.py`.
+**Deliverables:** [FN_Report_KingOwusu_Group_ITAI2376_14562.docx](docs/FN_Report_KingOwusu_Group_ITAI2376_14562.docx), demo video (`FN_Demo_KingOwusu_Group_ITAI2376_14562.mp4`)
 
 **Guides:** [docs/SETUP.md](docs/SETUP.md) (install, connect records, development tools) ·
 [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) (design, model, agents, evaluation in detail).
@@ -90,7 +90,6 @@ people make the decisions.
 | Safety | 10 normal requests pass, 10 unsafe ones are declined; invented numbers are removed from replies |
 | Tests | 163 pass (`pytest -q`) |
 
-Details and caveats are in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md), §9.
 
 ## 5. Quick start
 

@@ -3,34 +3,35 @@
   "group": "GROUP 4",
   "course": "ITAI 2376 · Deep Learning · Section 14562",
   "date": "December 7, 2026",
+  "report_file": "FN_Report_KingOwusu_Group_ITAI2376_14562.docx",
   "members": [
     {
       "name": "King Owusu",
       "role": "Deep learning model",
       "design": "Chose the prediction task and features, the leakage rules, and the ablation study design",
       "coding": "app/data/loader.py, app/ml/ (features, model, train, ablation, inference), notebook 01, Model page",
-      "reflection": "[Member 1: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+      "reflection": "Building SpaceFunctionNet taught me that the data matters more than the network: in our ablation study, removing the department field cost about 0.1 macro-F1, while adding layers or switching to embeddings barely changed anything. The hardest part was preventing leakage, because several fields in the space records were derived from the label, and I had to exclude them and use out-of-fold predictions, so no room was judged by a model that had already seen its answer. I also learned why macro-F1 is a better headline than accuracy when classes are imbalanced: the model reached 0.906 accuracy but still struggled with small classes like Meeting and Office Service. If I did it again, I would test on unseen buildings earlier, since our final design scored only 0.464 there, and I would weigh that trade-off before choosing the configuration."
     },
     {
       "name": "Louis Delgado",
       "role": "Space agent and voice assistant",
       "design": "Designed the Space agent's ranking and proximity rules, the voice conversation graph, request screening and the reflection check",
       "coding": "app/agents/space_agent.py, app/voice/ (conversation, engines, session, safety), web/js/voice.js",
-      "reflection": "[Member 2: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+      "reflection": "Working on the voice assistant taught me that a small language model needs guardrails around it: it filled in details nobody had said and sometimes invented room numbers, so we kept only the fields that were actually spoken and added a reflection step that checks every sentence against the agent's report before it is said. Speech-to-text was harder than I expected, because it misspelled names like \"Bartel\" as \"Bartle\", so I matched names by spelling and sound and had the assistant say the correction out loud. Keeping replies fast also took work: we stream the answer sentence by sentence and warm up the models in the background. If I did it again, I would test the request screening with real users earlier, since our rules let \"cell number\" through and blocked a legitimate request about smoke detectors during a move, and I would add a second check with the local model to tell those cases apart."
     },
     {
       "name": "Esther Odaibo",
       "role": "Outage agent, email triage and learning",
       "design": "Designed the Outage agent workflow, the email triage graph, and the reward and learning policy for triage",
       "coding": "app/agents/outage_agent.py, app/data/notices.py, app/services/scheduling.py and events.py, app/integrations/ (email, triage), app/services/triage_learning.py, app/learning_eval.py",
-      "reflection": "[Member 3: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+      "reflection": "The outage emails taught me how messy real data is: long threads repeat old messages as quoted replies, so the agent has to isolate the current incident and keep an early \"possible impact\" from being reported as confirmed. The hardest part was the reinforcement learning, because my first design learned a confidence threshold and actually scored worse than the fixed rule, and only the replay over the labelled emails showed why: the model said 0.90 to 0.95 confidence for almost every email, right or wrong. Switching to learning per situation with Thompson sampling fixed it, cutting missed outages from 10 to 6.8 in the replay, but it asks James more often (49 times instead of 28), which is a trade-off I would want him to judge. If I did it again, I would build the replay test before the learning policy, and I would ask James to confirm more email labels, since ours are still provisional."
     },
     {
       "name": "Zain Ahmed",
       "role": "Platform, web app and evaluation",
       "design": "Designed the case review flow, the web interface, Settings and live connections, and the evaluation plan",
       "coding": "app/api.py, app/services/ (cases, settings, outbox), app/data/records.py, web/, app/evaluation.py, app/experiments.py, tests/, notebook 02",
-      "reflection": "[Member 4: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+      "reflection": "Building the platform taught me that keeping people in control has to be designed in from the start: every case has revisions and an audit log, an approval belongs to one revision, and actions like sending email stay switched off until a person turns them on. The hardest part was evaluating the agents honestly, so we wrote the 67 scenario checks from the administrator's own examples rather than from what the agents produced, and kept a fixed baseline and a best-case ceiling next to every result. I also learned to plan for missing or broken data: the app now starts with no records, and a new export is checked before the agents switch to it, so a bad file never replaces good data. If I did it again, I would write tests for failure cases earlier, since a crash when the model was unavailable only turned up late, and I would add sign-in and roles so more than one reviewer could use the system."
     }
   ]
 }
