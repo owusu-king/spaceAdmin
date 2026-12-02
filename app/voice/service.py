@@ -33,9 +33,9 @@ class VoiceService:
         elif not any(m["tools"] for m in llms):
             problems.append("No installed Ollama model supports tool calling. Install one, e.g. `ollama pull qwen3:8b`.")
         if not stt:
-            problems.append("No speech-to-text model in models/voice/stt (see README, voice setup).")
+            problems.append("No speech-to-text model in models/voice/stt (see docs/SETUP.md, step 4).")
         if not voices:
-            problems.append("Kokoro voice files missing in models/voice/tts (see README, voice setup).")
+            problems.append("Kokoro voice files missing in models/voice/tts (see docs/SETUP.md, step 4).")
         if not engines.vad_ready():
             problems.append("Speech detector missing: models/voice/vad/silero/silero_vad.onnx.")
         return {"llms": llms, "stt": stt, "voices": voices, "selected": sel, "problems": problems,

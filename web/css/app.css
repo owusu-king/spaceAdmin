@@ -542,10 +542,14 @@ html { overflow-y: scroll; }                               /* scrollbar track al
 .vx-avatar[data-state="listening"] .av-halo { fill:var(--ok-f); }
 .vx-avatar[data-state="speaking"] .av-halo { fill:var(--navy-100); }
 .vx-avatar[data-state="thinking"] .av-eyes { animation:av-think 1.6s ease-in-out infinite; }
-/* 3D avatar: just the person, no frame; the shoulders fade out at the bottom */
-.vx-avatar.is-3d { width:96px; height:96px; margin:-8px 0 -14px; position:relative;
+/* 3D avatar: just the person, no frame; the shoulders fade out at the bottom. While it loads (is-loading) the same
+   space shows a soft placeholder instead of the flat face, so nothing swaps or jumps. */
+.vx-avatar.is-3d, .vx-avatar.is-loading { width:96px; height:96px; margin:-8px 0 -14px; position:relative;
   -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 100%); mask-image:linear-gradient(to bottom, #000 72%, transparent 100%); }
-.vx-avatar.is-3d > svg { display:none; }
+.vx-avatar.is-3d > svg, .vx-avatar.is-loading > svg { display:none; }
+.vx-avatar.is-loading::before { content:""; position:absolute; left:50%; top:16%; width:44%; height:50%; transform:translateX(-50%);
+  border-radius:50%; background:var(--navy-50); animation:vx-wait 1.4s ease-in-out infinite; }
+@keyframes vx-wait { 0%, 100% { opacity:.55; } 50% { opacity:1; } }
 .vx-avatar.is-3d > canvas { width:100%; height:100%; display:block; animation:vx-fade .35s ease-out; }
 @keyframes vx-fade { from { opacity:0; } to { opacity:1; } }
 @keyframes av-think { 0%, 100% { transform:translate(0, 0); } 50% { transform:translate(3px, -3px); } }

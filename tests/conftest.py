@@ -39,7 +39,7 @@ def pytest_collection_modifyitems(config, items):
     from app.scenarios import dev_data_available
     if dev_data_available():
         return
-    skip = pytest.mark.skip(reason="needs the development data in datares/ (see README, Starting from scratch)")
+    skip = pytest.mark.skip(reason="needs the development data in datares/ (see docs/SETUP.md, step 10)")
     for item in items:
         if "test_clean_start" not in item.nodeid:
             item.add_marker(skip)

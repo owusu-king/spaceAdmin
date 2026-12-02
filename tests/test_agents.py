@@ -112,3 +112,21 @@ def test_invalid_inputs_rejected():
         SpaceRequest(function="Garage")
     with pytest.raises(ValueError):
         OutageRequest(text="short")
+
+
+def test_space_agent_survives_a_failing_model(system):
+    """If the model tool fails, the agent still ranks: functional fit becomes unknown and the gap is reported."""
+    from app.agents.schemas import SpaceRequest
+    space = system.space
+    saved = space._tools["model_space_assessment"]
+
+    def boom(**kwargs):
+        raise RuntimeError("model file missing")
+    space._tools["model_space_assessment"] = boom
+    try:
+        r = system.run_space(SpaceRequest(request_type="new_office", department="Chemistry", function="Office"))
+    finally:
+        space._tools["model_space_assessment"] = saved
+    assert r["candidates"] and all(c["criteria"]["functional"] is None for c in r["candidates"])
+    assert any("model unavailable" in f["claim"] for f in r["findings"])
+    assert any(t["tool_name"] == "model_space_assessment" and t["status"] == "error" for t in r["trace"])

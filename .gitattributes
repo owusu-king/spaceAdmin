@@ -1,0 +1,9 @@
+# Binary files: never convert line endings
+*.pdf binary
+*.pt binary
+*.glb binary
+*.jpg binary
+*.png binary
+*.docx binary
+*.pptx binary
+*.xlsx binary

@@ -19,7 +19,7 @@ We added two steps around the language model in the conversation graph (app/voic
             directly from the report instead. This is our "reflection" pattern: generate, check against the
             evidence, and correct before acting.
 
-TODO(team): add the patterns you found while testing (see README "Safety: screening and reflection").
+TODO(team): add the patterns you found while testing (see docs/HOW-IT-WORKS.md, "Safety around the language model").
 """
 from __future__ import annotations
 

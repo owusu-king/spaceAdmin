@@ -1,7 +1,7 @@
 # Campus Facilities AI — Setup
 
 Follow the steps in order. Commands are for **PowerShell** in the project folder (`FacilitiesAI`).
-Steps 1–5 get the app running on sample data. Steps 6–9 connect it to Rice.
+Steps 1–5 get the app running. Steps 6–9 connect it to Rice. Step 10 is for developers (tests, retraining, evaluations).
 
 ---
 
@@ -14,7 +14,7 @@ Steps 1–5 get the app running on sample data. Steps 6–9 connect it to Rice.
 | GPU | Optional. An NVIDIA GPU with 8 GB makes the voice assistant fast (tested on an RTX 4070 laptop) |
 | Software | Python 3.12 or newer (tested with 3.14), Git, Google Chrome or Microsoft Edge, [Ollama](https://ollama.com) |
 
-## 2. Get the project and the data
+## 2. Get the project (and the data, if you have it)
 
 ```powershell
 git clone <repository-url> FacilitiesAI
@@ -23,9 +23,15 @@ git clone <repository-url> FacilitiesAI
 cd FacilitiesAI
 ```
 
-Copy James's materials into `datares\` (they are **not** in the repository because they contain personnel data):
-`SpaceRecords.xlsx`, `Report_PeopleRecords.xlsx`, the floor-plan folders (`May 2026\`, `November 2026\`) and the
-`*.rtf` correspondence. Keep this folder on the project computer only.
+**The app runs without any data.** It opens empty, and every page that needs records shows *Connect your records*.
+There are two ways to give it records:
+
+- **In the app** (no files to copy): Settings → Connections → Space and people records → **Set up** (step 8).
+- **In `datares\`**: copy `SpaceRecords.xlsx` and `Report_PeopleRecords.xlsx` there before starting the app.
+
+`datares\` also holds James's original materials: the floor-plan folders (`May 2026\`, `November 2026\`) and the
+`*.rtf` correspondence. They are **not** in the repository because they contain personnel data. You only need them
+for the development tools in step 10. Keep this folder on the project computer only.
 
 ## 3. Install
 
@@ -42,11 +48,8 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-The trained model is already in `models\`. To retrain it (about 2 minutes):
-
-```powershell
-.venv\Scripts\python -m app.ml.train
-```
+The trained model is already in `models\`, so you don't need to train anything to run the app. To retrain it on
+the records the app is using, see step 10.
 
 ## 4. Install the local voice and language models (optional, recommended)
 
@@ -66,6 +69,7 @@ Invoke-WebRequest https://github.com/thewh1teagle/kokoro-onnx/releases/download/
 ```
 
 Without these the app still works: the voice assistant stays off and email triage uses keyword rules.
+`qwen3:8b` is also the model the email triage agent asks, and whose answers it learns to trust or check.
 
 ## 5. Run and check
 
@@ -73,13 +77,14 @@ Without these the app still works: the voice assistant stays off and email triag
 .venv\Scripts\python -m uvicorn app.api:app --port 8000
 ```
 
-Open **http://localhost:8000**. Then:
+Open **http://localhost:8000**. If no records are connected yet, every page shows *Connect your records*: do step 8
+(or copy the two reports into `datares\` and restart). Then:
 
 1. **Settings → Voice assistant**: switch on (the pickers show the installed models).
 2. **Spaces → New space request**: allow the microphone and say *"An office near Professor Bartel, at least 120 square feet."*
-3. **Outages → Email → Check for new email**: replays the supplied correspondence into cases.
+3. **Outages → Email → Check now**: replays the supplied correspondence into cases (needs the `*.rtf` files in `datares\`).
 
-Run the tests (about 1 minute; expect *105 passed*):
+Run the tests (about 1 minute; expect *163 passed* with `datares\`, or *1 passed, 162 skipped* without it):
 
 ```powershell
 .venv\Scripts\python -m pytest -q
@@ -151,6 +156,24 @@ rejected and the current records stay. **Check now** checks immediately and show
 | `FAI_EMAIL_POLL_SECONDS` | How often to check mail (default 60 with Microsoft 365) |
 | `FAI_RECORDS_REFRESH_MINUTES` | Default records check interval (Settings overrides it) |
 | `FAI_OLLAMA_URL` | If Ollama runs on another computer |
+| `FAI_SOURCE_DIR` | Use another folder for the development data instead of `datares\` |
+
+## 10. Development tools (need `datares\`)
+
+The app doesn't need these. They use James's original materials, so run them only where `datares\` is present.
+
+| What | Command | Time |
+|---|---|---|
+| Tests | `.venv\Scripts\python -m pytest -q` | about 1 min |
+| Retrain the model on the records the app is using (recommended for other buildings) | `.venv\Scripts\python -m app.ml.train` | about 2 min |
+| Design comparison shown on the Model page | `.venv\Scripts\python -m app.ml.ablation` | several min |
+| Agent scenarios and experiments (Agents page) | *Run again* on the Agents page, or `.venv\Scripts\python -m app.experiments` | about 1 min |
+| Email triage evaluation | `.venv\Scripts\python -m app.triage_eval` | about 8 min with Ollama |
+| Record the model's answer per labelled email | `.venv\Scripts\python -m app.triage_eval --predictions` | about 6 min with Ollama |
+| Learning replay (Agents → Learning); uses the recorded answers, so no `datares\` or Ollama needed | `.venv\Scripts\python -m app.learning_eval` | seconds |
+| Notebooks (run 01 first) | `.venv\Scripts\python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_deep_learning.ipynb notebooks/02_intelligent_agents.ipynb` | a few min |
+
+Restart the app after retraining so it loads the new model.
 
 ---
 
@@ -159,6 +182,9 @@ rejected and the current records stay. **Check now** checks immediately and show
 | Symptom | Fix |
 |---|---|
 | A page says the server runs older code | Stop the server (`Ctrl+C`) and start it again |
+| Every page says *Connect your records* | No records yet: step 8, or put the two reports in `datares\` and restart |
+| No *Run again* on the Agents page | The development data is missing (step 10); the saved results still show |
+| The Outage notice dialog only offers *Paste* | No `*.rtf` correspondence on file; paste the notice text |
 | Voice assistant shows *Models missing* | Repeat step 4; check `ollama list` shows `qwen3:8b` |
 | Microphone does not work | Allow it in the browser; it only works on `http://localhost` or HTTPS |
 | *Microsoft 365 not configured* | Step 7 values are missing from `.env`, or the server was not restarted |

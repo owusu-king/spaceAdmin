@@ -231,7 +231,7 @@ class SpaceAdministratorAgent(Agent):
     @tool("rank_candidate_spaces")
     def rank_candidate_spaces(self, candidates: pd.DataFrame, req: SpaceRequest, dept_buildings: set[str],
                               model: dict, constraints: dict, use_model: bool = True,
-                              proximity: dict | None = None) -> ToolResult:
+                              proximity: dict | None = None, model_missing: bool = False) -> ToolResult:
         """Weighted suitability S = sum(w_i s_i) over known criteria, with separate evidence coverage.
         With a reference office, 'proximity' replaces the generic location criterion and carries more weight."""
         w = dict(AGENTS.ranking_weights)
@@ -245,7 +245,8 @@ class SpaceAdministratorAgent(Agent):
             m = model.get(r.space_id, {})
             crit: dict[str, float | None] = {}
             p_fn = m.get("p_function") if use_model else None
-            crit["functional"] = 1.0 if p_fn is None else 0.6 + 0.4 * p_fn
+            # model unavailable: functional fit is unknown (coverage drops) rather than assumed
+            crit["functional"] = None if model_missing else 1.0 if p_fn is None else 0.6 + 0.4 * p_fn
             crit["area"] = _area_score(r.area, req)
             crit["occupancy"] = _occupancy_score(r)
             crit["department"] = _department_score(r.allocation, req.department)
@@ -348,16 +349,21 @@ class SpaceAdministratorAgent(Agent):
             findings.append(Evidence("No compatible space with recorded open seating in the search scope", "unknown", "space_records"))
             return self._report(req, requirements, [], [], findings, questions, person)
 
-        model = {}
+        model, model_missing = {}, False
         if use_model:
             mr = self.call("model_space_assessment", space_ids=pool["space_id"].tolist(), function=req.function)
-            model = mr.data
+            model = mr.data or {}
+            if mr.status != "success":                  # the tool failed: rank without it and say so
+                model_missing = True
+                findings.append(Evidence("Space-function model unavailable; functional fit not assessed",
+                                         "unknown", "model"))
         cons = self.call("evaluate_space_constraints", candidates=pool, req=req).data
         prox = None
         if anchor and anchor["rooms"]:
             prox = self.call("measure_proximity", candidates=pool, anchors=anchor["rooms"]).data
         ranked = self.call("rank_candidate_spaces", candidates=pool, req=req, dept_buildings=dept_buildings,
-                           model=model, constraints=cons, use_model=use_model, proximity=prox).data
+                           model=model, constraints=cons, use_model=use_model, proximity=prox,
+                           model_missing=model_missing).data
         top = ranked[: AGENTS.max_candidates]
         self.call("check_planning_reservations", indices=[r["idx"] for r in top])
         candidates = [self._candidate(r, req, model) for r in top]
@@ -445,7 +451,7 @@ class SpaceAdministratorAgent(Agent):
         mr = self.call("model_space_assessment", space_ids=hits["space_id"].tolist(), function="Office")
         rows = []
         for _, r in hits.iterrows():
-            m = mr.data.get(r.space_id, {})
+            m = (mr.data or {}).get(r.space_id, {})
             flags = []
             if r.plan_reservation:
                 flags.append("Planning reservation")

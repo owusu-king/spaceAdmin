@@ -1,7 +1,7 @@
 // Conversation with the Space agent: the main way to make a space request (the form is the alternative).
 // Hands-free: the microphone listens from the moment the conversation opens; just talk, and talking while the
-// assistant speaks interrupts it. The mic icon mutes and unmutes. A 3D head (avatar3d.js) speaks the replies; the flat
-// avatar shows until it has loaded, and stays if this computer cannot draw 3D.
+// assistant speaks interrupts it. The mic icon mutes and unmutes. A 3D head (avatar3d.js) speaks the replies; while it
+// loads its space shows a soft placeholder, and the flat avatar appears only if this computer cannot draw 3D.
 // Everything runs on this computer (app/voice/).
 import { api, esc, fmtNum, icon } from "./lib.js";
 
@@ -44,7 +44,7 @@ export class Conversation {
   start() {
     this.root.innerHTML = `
       <div class="vx-stage">
-        <div class="vx-avatar" data-state="idle">${AVATAR}</div>
+        <div class="vx-avatar is-loading" data-state="idle">${AVATAR}</div>
         <div class="vx-say"><b></b><span>${esc(this.opts.selected.voice_llm)}</span></div>
       </div>
       <div class="vx-scroll">
@@ -77,13 +77,17 @@ export class Conversation {
     this.load3d();
   }
 
-  /** The 3D head loads in the background so the conversation opens at once; on failure the flat avatar stays. */
+  /** The 3D head loads in the background so the conversation opens at once. Until then its space holds a placeholder
+   *  (no flat face that then swaps); if 3D cannot load, the flat avatar is shown instead. */
   load3d() {
     const host = this.$(".vx-avatar");
     import("./avatar3d.js")
       .then(m => m.createAvatar(host))
-      .then(a => { if (this.closed) return a.dispose(); this.avatar = a; host.classList.add("is-3d"); })
-      .catch(e => console.info("3D avatar unavailable; using the flat one.", e && e.message));
+      .then(a => {
+        if (this.closed) return a.dispose();
+        this.avatar = a; host.classList.replace("is-loading", "is-3d");
+      })
+      .catch(e => { host.classList.remove("is-loading"); console.info("3D avatar unavailable; using the flat one.", e && e.message); });
   }
 
   /** Pause (e.g. while the form tab is shown) or resume. */

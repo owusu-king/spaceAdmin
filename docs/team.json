@@ -1,0 +1,36 @@
+{
+  "_how_to_use": "Fill in the group name and each member's full name, then rebuild the report: .venv\\Scripts\\python docs\\report\\build_report.py",
+  "group": "GROUP 4",
+  "course": "ITAI 2376 · Deep Learning · Section 14562",
+  "date": "December 7, 2026",
+  "members": [
+    {
+      "name": "King Owusu",
+      "role": "Deep learning model",
+      "design": "Chose the prediction task and features, the leakage rules, and the ablation study design",
+      "coding": "app/data/loader.py, app/ml/ (features, model, train, ablation, inference), notebook 01, Model page",
+      "reflection": "[Member 1: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+    },
+    {
+      "name": "Louis Delgado",
+      "role": "Space agent and voice assistant",
+      "design": "Designed the Space agent's ranking and proximity rules, the voice conversation graph, request screening and the reflection check",
+      "coding": "app/agents/space_agent.py, app/voice/ (conversation, engines, session, safety), web/js/voice.js",
+      "reflection": "[Member 2: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+    },
+    {
+      "name": "Esther Odaibo",
+      "role": "Outage agent, email triage and learning",
+      "design": "Designed the Outage agent workflow, the email triage graph, and the reward and learning policy for triage",
+      "coding": "app/agents/outage_agent.py, app/data/notices.py, app/services/scheduling.py and events.py, app/integrations/ (email, triage), app/services/triage_learning.py, app/learning_eval.py",
+      "reflection": "[Member 3: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+    },
+    {
+      "name": "Zain Ahmed",
+      "role": "Platform, web app and evaluation",
+      "design": "Designed the case review flow, the web interface, Settings and live connections, and the evaluation plan",
+      "coding": "app/api.py, app/services/ (cases, settings, outbox), app/data/records.py, web/, app/evaluation.py, app/experiments.py, tests/, notebook 02",
+      "reflection": "[Member 4: write 3-4 sentences on what you learned, what was hard, and what you would do differently]"
+    }
+  ]
+}
