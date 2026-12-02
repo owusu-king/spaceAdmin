@@ -23,3 +23,5 @@ data/test-facilities.db
 data/graph_token.json
 data/graph_mail_state.json
 data/records/
+# Office temporary/lock files
+~$*
